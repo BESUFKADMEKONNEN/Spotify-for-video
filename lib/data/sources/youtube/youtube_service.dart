@@ -23,12 +23,14 @@ class YouTubeVideoServiceImpl extends YouTubeVideoService {
       'part': 'snippet,contentDetails',
       'channelId': param.channelId,
       'maxResults': param.maxResults.toString(),
+      'order': 'relevance',
+      'q': param.filterKey,
+      "type": param.filtertype ?? "video",
       'key': apiKey,
     });
 
     try {
       final response = await http.get(url);
-
       if (response.statusCode == 200) {
         final jsonData = json.decode(response.body);
         final items = jsonData['items'] as List;

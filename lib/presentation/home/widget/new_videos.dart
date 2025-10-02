@@ -1,17 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:spotify/common/helpers/is_dark_mode.dart';
+import 'package:spotify/core/configs/theme/app_colors.dart';
 import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_cubit.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_state.dart';
 
 class NewVideos extends StatelessWidget {
   final String channelId;
-  const NewVideos({super.key, required this.channelId});
+  final String? filterKey;
+  final String? filterType;
+  const NewVideos({
+    super.key,
+    required this.channelId,
+    this.filterKey,
+    this.filterType,
+  });
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => (GetYoutubeCubit()..getNewVideos(channelId)),
+      create:
+          (context) =>
+              (GetYoutubeCubit()..getNewVideos(
+                channelId,
+                filterKey: filterKey ?? "",
+                filtertype: filterType ?? "",
+              )),
       child: SizedBox(
         height: 200,
         child: BlocBuilder<GetYoutubeCubit, GetYoutubeState>(
@@ -33,30 +48,44 @@ class NewVideos extends StatelessWidget {
   }
 
   Widget _song(List<YouTubeActivityEntity> songs) {
-    for (var i = 0; i < songs.length; i++) {
-      print("index2 $i");
-      print("🎬 Index $i");
-      print("   ▶ Title: ${songs[i].title}");
-      print("   ▶ type: ${songs[i].type}");
-      print("   channelTitle: ${songs[i].channelTitle}");
-      print("   📸 Thumbnail: ${songs[i].thumbnailUrl}");
-      print("   🆔 Id: ${songs[i].id}");
-    }
     return ListView.separated(
       scrollDirection: Axis.horizontal,
       itemBuilder:
           (context, index) => SizedBox(
             width: 160,
+            height: 200,
             child: Column(
               children: [
                 Container(
-                  height: 160,
+                  height: 200,
                   width: 160,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(30),
                     image: DecorationImage(
                       fit: BoxFit.cover,
                       image: NetworkImage(songs[index].thumbnailUrl),
+                    ),
+                  ),
+                  child: Align(
+                    alignment: Alignment.bottomRight,
+                    child: Container(
+                      height: 35,
+                      width: 35,
+                      transform: Matrix4.translationValues(10, 10, 0),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color:
+                            context.isDarkMode
+                                ? AppColors.darkGrey
+                                : const Color(0xE6E6E6E6),
+                      ),
+                      child: Icon(
+                        Icons.play_arrow_rounded,
+                        color:
+                            context.isDarkMode
+                                ? Color(0xff959595)
+                                : const Color(0xff555555),
+                      ),
                     ),
                   ),
                 ),

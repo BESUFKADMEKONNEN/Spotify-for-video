@@ -7,11 +7,17 @@ import 'package:spotify/service_locator.dart';
 class GetYoutubeCubit extends Cubit<GetYoutubeState> {
   GetYoutubeCubit() : super(GetYoutubeLoading());
 
-  Future<void> getNewVideos(String channelId, {int maxResults = 10}) async {
+  Future<void> getNewVideos(
+    String channelId, {
+    int maxResults = 20,
+    String filterKey = "",
+    String filtertype = "video",
+  }) async {
     final req = YouTubeVideoParam(
       channelId: channelId,
-      // channelId: "UCp2dN-j_2QXEyp6FjvyvAqw",
       maxResults: 10,
+      filterKey: filterKey,
+      filtertype: filtertype,
     );
     var res = await getIt<GetYouTubeVideosUsecase>().call(req);
     res.fold(

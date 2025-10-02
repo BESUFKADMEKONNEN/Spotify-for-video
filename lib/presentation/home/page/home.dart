@@ -43,15 +43,25 @@ class _HomePageState extends State<HomePage>
                 controller: _tabController,
                 children: [
                   // bbc
-                  // NewVideos(channelId: "UCX6OQ3DkcsbYNE6H8uQQuVA"),
-                  NewVideos(channelId: "UCCj956IF62FbT7Gouszaj9w"),
+                  NewVideos(
+                    channelId: "UCCj956IF62FbT7Gouszaj9w",
+                    filterKey: "news",
+                  ),
                   // spotify
-                  NewVideos(channelId: "UCRMqQWxCWE0VMvtUElm-rEA"),
+                  NewVideos(
+                    channelId: "UCRMqQWxCWE0VMvtUElm-rEA",
+                    filterType: "audio",
+                  ),
                   // youtube music
-                  NewVideos(channelId: "UCStaiwu-FAgp_RC_tBiLh9A"),
+                  NewVideos(
+                    channelId: "UCStaiwu-FAgp_RC_tBiLh9A",
+                    filterKey: "music",
+                  ),
                   //The Moth poscast
-                  // NewVideos(channelId: "UC8gn3cs19IcpOb0tF0l1OVw"),
-                  NewVideos(channelId: "UCRpRaRS1Gb8w-NVodMVsWSQ"),
+                  NewVideos(
+                    channelId: "UCRpRaRS1Gb8w-NVodMVsWSQ",
+                    filterKey: "podcast",
+                  ),
                 ],
               ),
             ),
@@ -96,11 +106,11 @@ class _HomePageState extends State<HomePage>
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         ),
         Text(
-          "Videos",
+          "Musics",
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         ),
         Text(
-          "Artists",
+          "Videos",
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         ),
         Text(
