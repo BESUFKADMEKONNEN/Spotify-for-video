@@ -5,12 +5,13 @@ import 'package:spotify/presentation/home/bloc/get_youtube_cubit.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_state.dart';
 
 class NewVideos extends StatelessWidget {
-  const NewVideos({super.key});
+  final String channelId;
+  const NewVideos({super.key, required this.channelId});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => (GetYoutubeCubit()..getNewVideos()),
+      create: (context) => (GetYoutubeCubit()..getNewVideos(channelId)),
       child: SizedBox(
         height: 200,
         child: BlocBuilder<GetYoutubeCubit, GetYoutubeState>(
@@ -64,8 +65,7 @@ class NewVideos extends StatelessWidget {
                   songs[index].title,
                   textAlign: TextAlign.center,
                   maxLines: 2,
-                  overflow:
-                      TextOverflow.ellipsis,
+                  overflow: TextOverflow.ellipsis,
 
                   style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
                 ),

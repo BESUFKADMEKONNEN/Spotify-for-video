@@ -42,10 +42,16 @@ class _HomePageState extends State<HomePage>
               child: TabBarView(
                 controller: _tabController,
                 children: [
-                  NewVideos(),
-                  Text("VidoeVidoe"),
-                  Text("Artist"),
-                  Text("Podcast"),
+                  // bbc
+                  // NewVideos(channelId: "UCX6OQ3DkcsbYNE6H8uQQuVA"),
+                  NewVideos(channelId: "UCCj956IF62FbT7Gouszaj9w"),
+                  // spotify
+                  NewVideos(channelId: "UCRMqQWxCWE0VMvtUElm-rEA"),
+                  // youtube music
+                  NewVideos(channelId: "UCStaiwu-FAgp_RC_tBiLh9A"),
+                  //The Moth poscast
+                  // NewVideos(channelId: "UC8gn3cs19IcpOb0tF0l1OVw"),
+                  NewVideos(channelId: "UCRpRaRS1Gb8w-NVodMVsWSQ"),
                 ],
               ),
             ),
