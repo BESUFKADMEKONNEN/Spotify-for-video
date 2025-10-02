@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "462954596511",
+    "project_id": "spotify-de0d5",
+    "storage_bucket": "spotify-de0d5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:462954596511:android:7ffa52d486c1ee0a7f7aaa",
+        "android_client_info": {
+          "package_name": "com.example.spotify"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWiQkXq3XcF7PNPDwT0CuvfgoUgPxNusI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
