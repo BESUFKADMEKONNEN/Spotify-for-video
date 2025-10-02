@@ -34,6 +34,10 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
     ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: Colors.black.withValues(alpha: .8),
+      contentTextStyle: const TextStyle(color: Colors.white),
+    ),
   );
 
   static final darkTheme = ThemeData(
@@ -72,6 +76,10 @@ class AppTheme {
         textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: Colors.white.withValues(alpha: .8),
+      contentTextStyle: const TextStyle(color: Colors.black),
     ),
   );
 }

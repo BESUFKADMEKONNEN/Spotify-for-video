@@ -3,10 +3,9 @@ import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
 import 'package:spotify/data/models/youtube/youtube_model.dart';
 import 'package:spotify/data/models/youtube/youtube_param.dart';
-import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
 
 abstract class YouTubeVideoService {
-  Future<Either<String, List<YouTubeActivityEntity>>> getNewVideos(
+  Future<Either<String, List<YouTubeActivityModel>>> getNewVideos(
     YouTubeVideoParam param,
   );
 }
@@ -17,7 +16,7 @@ class YouTubeVideoServiceImpl extends YouTubeVideoService {
   YouTubeVideoServiceImpl({required this.apiKey});
 
   @override
-  Future<Either<String, List<YouTubeActivityEntity>>> getNewVideos(
+  Future<Either<String, List<YouTubeActivityModel>>> getNewVideos(
     YouTubeVideoParam param,
   ) async {
     final url = Uri.https('www.googleapis.com', '/youtube/v3/activities', {
@@ -35,9 +34,7 @@ class YouTubeVideoServiceImpl extends YouTubeVideoService {
         final items = jsonData['items'] as List;
 
         final entities =
-            items
-                .map((item) => YouTubeActivityModel.fromJson(item).toEntity())
-                .toList();
+            items.map((item) => YouTubeActivityModel.fromJson(item)).toList();
 
         print("youtube2 ${entities[0]}");
 

@@ -9,12 +9,11 @@ class GetYoutubeCubit extends Cubit<GetYoutubeState> {
 
   Future<void> getNewVideos() async {
     final req = YouTubeVideoParam(
-      // channelId: "UCX6OQ3DkcsbYNE6H8uQQuVA",
-      channelId: "UCp2dN-j_2QXEyp6FjvyvAqw",
+      channelId: "UCX6OQ3DkcsbYNE6H8uQQuVA",
+      // channelId: "UCp2dN-j_2QXEyp6FjvyvAqw",
       maxResults: 10,
     );
     var res = await getIt<GetYouTubeVideosUsecase>().call(req);
-
     res.fold(
       (l) => emit(GetYoutubeLoadFailure()),
       (r) => emit(GetYoutubeLoaded(songs: r)),
