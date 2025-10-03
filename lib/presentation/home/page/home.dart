@@ -32,7 +32,7 @@ class _HomePageState extends State<HomePage>
         hideBack: true,
         title: SvgPicture.asset(AppVectors.logo, height: 40, width: 40),
       ),
-      body: Container(
+      body: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
