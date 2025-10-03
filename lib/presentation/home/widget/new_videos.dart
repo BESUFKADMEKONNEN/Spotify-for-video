@@ -32,7 +32,7 @@ class NewVideos extends StatelessWidget {
                 filtertype: filterType ?? "",
               )),
       child: SizedBox(
-        height: 200,
+        height: 250,
         child: BlocBuilder<GetYoutubeCubit, GetYoutubeState>(
           builder: (context, state) {
             if (state is GetYoutubeLoading) {
@@ -90,11 +90,10 @@ class NewVideos extends StatelessWidget {
             },
             child: SizedBox(
               width: 160,
-              height: 200,
               child: Column(
                 children: [
                   Container(
-                    height: 200,
+                    height: 180,
                     width: 160,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30),

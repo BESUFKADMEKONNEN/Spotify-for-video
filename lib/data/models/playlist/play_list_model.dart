@@ -11,18 +11,16 @@ class PlayListModel extends PlayListEntity {
   });
 
   factory PlayListModel.fromJson(Map<String, dynamic> json) {
-    final snippet = json['snippet'];
-    final thumbnails = snippet['thumbnails'];
-    final defaultThumb =
-        thumbnails['default'] ?? thumbnails['medium'] ?? thumbnails['high'];
-
     return PlayListModel(
-      id: json['id'],
-      title: snippet['title'],
-      description: snippet['description'],
-      thumbnailUrl: defaultThumb['url'],
-      channelTitle: snippet['channelTitle'],
-      publishedAt: DateTime.parse(snippet['publishedAt']),
+      id: json['id'] ?? '',
+      title: json['title'] ?? '',
+      description: json['description'] ?? '',
+      thumbnailUrl: json['thumbnailUrl'] ?? '',
+      channelTitle: json['channelTitle'] ?? '',
+      publishedAt:
+          json['publishedAt'] != null
+              ? DateTime.parse(json['publishedAt'])
+              : DateTime.now(),
     );
   }
 
