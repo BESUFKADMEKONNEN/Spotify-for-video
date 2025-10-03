@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spotify/common/helpers/is_dark_mode.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
+import 'package:spotify/data/models/playlist/play_list_model.dart';
+import 'package:spotify/domain/entities/playlist/Play_list_entity.dart';
 import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
+import 'package:spotify/domain/usecases/playlist/add_play_list_usecase.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_cubit.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_state.dart';
+import 'package:spotify/service_locator.dart';
 
 class NewVideos extends StatelessWidget {
   final String channelId;
@@ -51,54 +55,83 @@ class NewVideos extends StatelessWidget {
     return ListView.separated(
       scrollDirection: Axis.horizontal,
       itemBuilder:
-          (context, index) => SizedBox(
-            width: 160,
-            height: 200,
-            child: Column(
-              children: [
-                Container(
-                  height: 200,
-                  width: 160,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(30),
-                    image: DecorationImage(
-                      fit: BoxFit.cover,
-                      image: NetworkImage(songs[index].thumbnailUrl),
-                    ),
-                  ),
-                  child: Align(
-                    alignment: Alignment.bottomRight,
-                    child: Container(
-                      height: 35,
-                      width: 35,
-                      transform: Matrix4.translationValues(10, 10, 0),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color:
-                            context.isDarkMode
-                                ? AppColors.darkGrey
-                                : const Color(0xE6E6E6E6),
-                      ),
-                      child: Icon(
-                        Icons.play_arrow_rounded,
-                        color:
-                            context.isDarkMode
-                                ? Color(0xff959595)
-                                : const Color(0xff555555),
-                      ),
-                    ),
-                  ),
+          (context, index) => InkWell(
+            onTap: () async {
+              var result = await getIt.call<AddPlayListUsecase>().call(
+                PlayListEntity(
+                  id: songs[index].id,
+                  title: songs[index].title,
+                  description: songs[index].description,
+                  publishedAt: songs[index].publishedAt,
+                  channelTitle: songs[index].channelTitle,
+                  thumbnailUrl: songs[index].thumbnailUrl,
                 ),
-                const SizedBox(height: 10),
-                Text(
-                  songs[index].title,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+              );
+              result.fold(
+                (l) {
+                  print("add playlist: $l");
+                  var snackBar = SnackBar(content: Text(l));
+                  ScaffoldMessenger.of(context).clearSnackBars();
+                  ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                },
+                (r) {
+                  var snackBar = SnackBar(
+                    content: Text("Sucussfull added to playlist$r"),
+                  );
+                  ScaffoldMessenger.of(context).clearSnackBars();
+                  ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                },
+              );
+            },
+            child: SizedBox(
+              width: 160,
+              height: 200,
+              child: Column(
+                children: [
+                  Container(
+                    height: 200,
+                    width: 160,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      image: DecorationImage(
+                        fit: BoxFit.cover,
+                        image: NetworkImage(songs[index].thumbnailUrl),
+                      ),
+                    ),
+                    child: Align(
+                      alignment: Alignment.bottomRight,
+                      child: Container(
+                        height: 35,
+                        width: 35,
+                        transform: Matrix4.translationValues(10, 10, 0),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color:
+                              context.isDarkMode
+                                  ? AppColors.darkGrey
+                                  : const Color(0xE6E6E6E6),
+                        ),
+                        child: Icon(
+                          Icons.play_arrow_rounded,
+                          color:
+                              context.isDarkMode
+                                  ? Color(0xff959595)
+                                  : const Color(0xff555555),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    songs[index].title,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
 
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-                ),
-              ],
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  ),
+                ],
+              ),
             ),
           ),
       separatorBuilder: (context, index) => const SizedBox(width: 14),

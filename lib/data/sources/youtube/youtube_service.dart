@@ -38,8 +38,6 @@ class YouTubeVideoServiceImpl extends YouTubeVideoService {
         final entities =
             items.map((item) => YouTubeActivityModel.fromJson(item)).toList();
 
-        print("youtube2 ${entities[0]}");
-
         return Right(entities);
       } else {
         return Left('Error ${response.statusCode}: ${response.reasonPhrase}');

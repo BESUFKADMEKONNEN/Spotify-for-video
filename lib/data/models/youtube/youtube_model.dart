@@ -27,6 +27,17 @@ class YouTubeActivityModel extends YouTubeActivityEntity {
       type: snippet['type'],
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'thumbnailUrl': thumbnailUrl,
+      'publishedAt': publishedAt,
+    };
+  }
+
   YouTubeActivityEntity toEntity() {
     return YouTubeActivityEntity(
       id: id,
@@ -38,57 +49,16 @@ class YouTubeActivityModel extends YouTubeActivityEntity {
       type: type,
     );
   }
+
+  static YouTubeActivityModel fromEntity(YouTubeActivityEntity entity) {
+    return YouTubeActivityModel(
+      id: entity.id,
+      title: entity.title,
+      description: entity.description,
+      thumbnailUrl: entity.thumbnailUrl,
+      channelTitle: entity.channelTitle,
+      publishedAt: entity.publishedAt,
+      type: entity.type,
+    );
+  }
 }
-
-// import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
-
-// class YouTubeActivityModel {
-//   final String id;
-//   final String title;
-//   final String description;
-//   final String thumbnailUrl;
-//   final String channelTitle;
-//   final DateTime publishedAt;
-//   final String type;
-
-//   YouTubeActivityModel({
-//     required this.id,
-//     required this.title,
-//     required this.description,
-//     required this.thumbnailUrl,
-//     required this.channelTitle,
-//     required this.publishedAt,
-//     required this.type,
-//   });
-
-//   factory YouTubeActivityModel.fromJson(Map<String, dynamic> json) {
-//     final snippet = json['snippet'];
-//     final thumbnails = snippet['thumbnails'];
-//     final defaultThumb =
-//         thumbnails['default'] ?? thumbnails['medium'] ?? thumbnails['high'];
-
-//     return YouTubeActivityModel(
-//       id: json['id'],
-//       title: snippet['title'],
-//       description: snippet['description'],
-//       thumbnailUrl: defaultThumb['url'],
-//       channelTitle: snippet['channelTitle'],
-//       publishedAt: DateTime.parse(snippet['publishedAt']),
-//       type: snippet['type'],
-//     );
-//   }
-// }
-
-// extension YouTubeActivityModelX on YouTubeActivityModel {
-//   YouTubeActivityEntity toEntity() {
-//     return YouTubeActivityEntity(
-//       id: id,
-//       title: title,
-//       description: description,
-//       thumbnailUrl: thumbnailUrl,
-//       channelTitle: channelTitle,
-//       publishedAt: publishedAt,
-//       type: type,
-//     );
-//   }
-// }
