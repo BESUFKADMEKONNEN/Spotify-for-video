@@ -13,7 +13,6 @@ class PlayList extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<PlayListCubit, PlayListState>(
       builder: (context, state) {
-        print("sta: $state");
         if (state is PlayListLoading) {
           return Container(
             alignment: Alignment.center,
@@ -21,15 +20,34 @@ class PlayList extends StatelessWidget {
           );
         }
         if (state is PlayListLoaded) {
-          return Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [Text("Play List"), Text("See more")],
-              ),
-              const SizedBox(height: 20),
-              _song(state.songs),
-            ],
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Playlist",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                      ),
+                    ),
+                    Text(
+                      "See More",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 14,
+                        color: Color(0xffC6C6C6),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                _song(state.songs),
+              ],
+            ),
           );
         }
 
@@ -39,7 +57,6 @@ class PlayList extends StatelessWidget {
   }
 
   Widget _song(List<PlayListEntity> songs) {
-    print("len: ${songs.length}");
     return ListView.separated(
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
@@ -48,27 +65,55 @@ class PlayList extends StatelessWidget {
       itemBuilder:
           (context, index) => Row(
             children: [
-              Row(
-                children: [
-                  Container(
-                    height: 45,
-                    width: 45,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color:
-                          context.isDarkMode
-                              ? AppColors.darkGrey
-                              : Color(0xffE6E6E6),
+              Expanded(
+                flex: 1,
+                child: Row(
+                  children: [
+                    Container(
+                      height: 45,
+                      width: 45,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color:
+                            context.isDarkMode
+                                ? AppColors.darkGrey
+                                : Color(0xffE6E6E6),
+                      ),
+                      child: Icon(
+                        Icons.play_arrow_rounded,
+                        color:
+                            context.isDarkMode
+                                ? Color(0xff959595)
+                                : Color(0xff555555),
+                      ),
                     ),
-                    child: Icon(
-                      Icons.play_arrow_rounded,
-                      color:
-                          context.isDarkMode
-                              ? Color(0xff959595)
-                              : Color(0xff555555),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        songs[index].title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
+              ),
+              Expanded(
+                flex: 0,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    const SizedBox(width: 15),
+                    Icon(
+                      Icons.favorite_border,
+                      color: context.isDarkMode ? Colors.grey[400] : Colors.red,
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

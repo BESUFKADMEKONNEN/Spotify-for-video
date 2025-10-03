@@ -98,6 +98,7 @@ class NewVideos extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30),
                       image: DecorationImage(
+                        
                         fit: BoxFit.cover,
                         image: NetworkImage(songs[index].thumbnailUrl),
                       ),
