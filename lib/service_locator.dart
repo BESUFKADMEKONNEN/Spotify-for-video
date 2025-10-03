@@ -16,6 +16,7 @@ import 'package:spotify/domain/usecases/playlist/delete_play_list_usecase.dart';
 import 'package:spotify/domain/usecases/playlist/get_play_list_collection_usecase.dart';
 import 'package:spotify/domain/usecases/playlist/get_play_list_usecase.dart';
 import 'package:spotify/domain/usecases/youtube/youtube_usecase.dart';
+import 'package:spotify/presentation/home/bloc/play_list_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -51,4 +52,6 @@ Future<void> initializeDependencies() async {
   getIt.registerSingleton<GetPlayListCollectionUsecase>(
     GetPlayListCollectionUsecase(),
   );
+  // Cubits / Blocs
+  getIt.registerFactory<PlayListCubit>(() => PlayListCubit());
 }

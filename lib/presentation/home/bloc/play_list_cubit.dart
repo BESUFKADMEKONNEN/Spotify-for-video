@@ -21,13 +21,36 @@ class PlayListCubit extends Cubit<PlayListState> {
   }
 
   Future<void> getPlayListCollection() async {
-    final req = NoParams();
-    var res = await getIt<GetPlayListCollectionUsecase>().call(req);
-    res.fold(
-      (l) => emit(PlayListLoadFailure()),
-      (r) => emit(PlayListLoaded(songs: r)),
-    );
+    try {
+      print("cubit0 :res");
+      final req = NoParams();
+
+      // Check if registered
+      final usecase = getIt.isRegistered<GetPlayListCollectionUsecase>();
+      print("Is GetPlayListCollectionUsecase registered? $usecase");
+
+      var res = await getIt<GetPlayListCollectionUsecase>().call(req);
+      print("cubit1 :res");
+
+      res.fold(
+        (l) => emit(PlayListLoadFailure()),
+        (r) => emit(PlayListLoaded(songs: r)),
+      );
+    } catch (e, st) {
+      print("Cubit crashed: $e\n$st");
+    }
   }
+
+  // Future<void> getPlayListCollection() async {
+  //   print("cubit0 :res");
+  //   final req = NoParams();
+  //   var res = await getIt<GetPlayListCollectionUsecase>().call(req);
+  //   print("cubit1 :res");
+  //   res.fold(
+  //     (l) => emit(PlayListLoadFailure()),
+  //     (r) => emit(PlayListLoaded(songs: r)),
+  //   );
+  // }
 
   Future<void> addPlayList(PlayListEntity param) async {
     final req = PlayListEntity(

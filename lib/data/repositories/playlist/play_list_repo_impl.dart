@@ -39,12 +39,22 @@ class PlayListRepoImpl extends PlayListRepo {
 
   @override
   Future<Either<String, List<PlayListEntity>>> getPlayListColllection() async {
-    // return await getIt<PlayListFirebaseService>().getPlayListCollection();
+    print("Repo impl: fetching playlists...😚");
     final res = await getIt<PlayListFirebaseService>().getPlayListCollection();
-
     return res.fold(
       (l) => Left(l),
       (r) => Right(r.map((model) => model.toEntity()).toList()),
     );
   }
+
+  // @override
+  // Future<Either<String, List<PlayListEntity>>> getPlayListColllection() async {
+  //   // return await getIt<PlayListFirebaseService>().getPlayListCollection();
+  //   print("Repo impl: fetching playlists...");
+  //   final res = await getIt<PlayListFirebaseService>().getPlayListCollection();
+  //   return res.fold(
+  //     (l) => Left(l),
+  //     (r) => Right(r.map((model) => model.toEntity()).toList()),
+  //   );
+  // }
 }
