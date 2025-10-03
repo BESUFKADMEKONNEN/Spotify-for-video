@@ -32,7 +32,8 @@ class PlayListModel extends PlayListEntity {
       'title': title,
       'description': description,
       'thumbnailUrl': thumbnailUrl,
-      'publishedAt': publishedAt,
+      'publishedAt': publishedAt.toIso8601String(),
+      'createdAt': DateTime.now().toIso8601String(),
     };
   }
 

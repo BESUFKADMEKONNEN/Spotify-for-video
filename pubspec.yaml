@@ -18,6 +18,11 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # of the product and file versions while build-number is used as the build suffix.
 version: 1.0.0+1
 
+flutter_icons:
+  android: false
+  ios: false
+  image_path: assets/images/logo.png
+
 environment:
   sdk: ^3.7.2
 
@@ -47,6 +52,8 @@ dependencies:
   youtube_player_flutter: ^9.1.2
   http: ^1.5.0
   flutter_dotenv: ^6.0.0
+  firebase_database: ^12.0.2
+  flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
   flutter_test:
@@ -61,6 +68,25 @@ dev_dependencies:
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
+
+# app icon
+flutter_launcher_icons:
+  android: false
+  ios: false
+  image_path: "assets/images/logo.png"
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: "assets/images/logo.png"
+    background_color: "#hexcode"
+    theme_color: "#hexcode"
+  windows:
+    generate: true
+    image_path: "assets/images/logo.png"
+    icon_size: 48 # min:48, max:256, default: 48
+  macos:
+    generate: true
+    image_path: "assets/images/logo.png"
 
 # The following section is specific to Flutter packages.
 flutter:

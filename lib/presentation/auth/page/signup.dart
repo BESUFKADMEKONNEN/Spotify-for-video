@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:spotify/common/widgets/appbar/basic_appbar.dart';
 import 'package:spotify/common/widgets/button/basic_app_button.dart';
+import 'package:spotify/common/widgets/snackbar/dynamic_snack_bar.dart';
 import 'package:spotify/core/configs/assets/app_vectors.dart';
 import 'package:spotify/data/models/auth/create_user_req.dart';
 import 'package:spotify/domain/usecases/auth/signup_usecase.dart';
@@ -48,9 +49,13 @@ class SignupPage extends StatelessWidget {
                   );
                   result.fold(
                     (l) {
-                      var snackBar = SnackBar(content: Text(l));
                       ScaffoldMessenger.of(context).clearSnackBars();
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        DynamicSnackbar.buildSnackBar(
+                          message: l,
+                          type: SnackBarType.error,
+                        ),
+                      );
                     },
                     (r) {
                       Navigator.pushAndRemoveUntil(

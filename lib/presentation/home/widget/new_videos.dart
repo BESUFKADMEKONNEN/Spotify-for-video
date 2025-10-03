@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spotify/common/helpers/is_dark_mode.dart';
+import 'package:spotify/common/widgets/snackbar/dynamic_snack_bar.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
-import 'package:spotify/data/models/playlist/play_list_model.dart';
 import 'package:spotify/domain/entities/playlist/Play_list_entity.dart';
 import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
 import 'package:spotify/domain/usecases/playlist/add_play_list_usecase.dart';
@@ -69,17 +69,22 @@ class NewVideos extends StatelessWidget {
               );
               result.fold(
                 (l) {
-                  print("add playlist: $l");
-                  var snackBar = SnackBar(content: Text(l));
                   ScaffoldMessenger.of(context).clearSnackBars();
-                  ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    DynamicSnackbar.buildSnackBar(
+                      message: l,
+                      type: SnackBarType.error,
+                    ),
+                  );
                 },
                 (r) {
-                  var snackBar = SnackBar(
-                    content: Text("Sucussfull added to playlist$r"),
-                  );
                   ScaffoldMessenger.of(context).clearSnackBars();
-                  ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    DynamicSnackbar.buildSnackBar(
+                      message: "Play List added Sucessfully",
+                      type: SnackBarType.success,
+                    ),
+                  );
                 },
               );
             },

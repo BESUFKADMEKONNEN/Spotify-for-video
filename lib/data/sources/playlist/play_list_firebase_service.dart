@@ -1,5 +1,5 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
+import 'package:firebase_database/firebase_database.dart';
 import 'package:spotify/data/models/playlist/play_list_model.dart';
 import 'package:spotify/data/models/playlist/play_list_params.dart';
 
@@ -13,15 +13,20 @@ abstract class PlayListFirebaseService {
 }
 
 class PlayListFirebaseServiceImpl extends PlayListFirebaseService {
-  final FirebaseFirestore firestore = FirebaseFirestore.instance;
-  final String collectionName = "playlists";
+  // final FirebaseFirestore firestore = FirebaseFirestore.instance;
+  final DatabaseReference dbRef = FirebaseDatabase.instance.ref().child(
+    "playlists",
+  );
 
   @override
   Future<Either<String, PlayListModel>> addPlayList(PlayListModel param) async {
     try {
-      final docRef = firestore.collection(collectionName).doc(param.id);
+      final snapshot = await dbRef.child(param.id).get();
 
-      await docRef.set(param.toJson());
+      if (snapshot.exists) {
+        return Left("Playlist already exists.");
+      }
+      await dbRef.child(param.id).set(param.toJson());
 
       return Right(param);
     } catch (e) {
@@ -32,9 +37,7 @@ class PlayListFirebaseServiceImpl extends PlayListFirebaseService {
   @override
   Future<Either<String, bool>> deletePlayList(PlayListParams param) async {
     try {
-      final docRef = firestore.collection(collectionName).doc(param.playListId);
-
-      await docRef.delete();
+      await dbRef.child(param.playListId).remove();
 
       return const Right(true);
     } catch (e) {
@@ -47,15 +50,13 @@ class PlayListFirebaseServiceImpl extends PlayListFirebaseService {
     PlayListParams param,
   ) async {
     try {
-      final docRef = firestore.collection(collectionName).doc(param.playListId);
-      final doc = await docRef.get();
-
-      if (!doc.exists || doc.data() == null) {
+      final snapshot = await dbRef.child(param.playListId).get();
+      if (!snapshot.exists || snapshot.value == null) {
         return Left("Playlist not found");
       }
-
-      final model = PlayListModel.fromJson(doc.data()!);
-
+      final model = PlayListModel.fromJson(
+        Map<String, dynamic>.from(snapshot.value as Map),
+      );
       return Right(model);
     } catch (e) {
       return Left("Error getting playlist: $e");
@@ -65,13 +66,17 @@ class PlayListFirebaseServiceImpl extends PlayListFirebaseService {
   @override
   Future<Either<String, List<PlayListModel>>> getPlayListCollection() async {
     try {
-      final snapshot = await firestore.collection(collectionName).get();
+      final snapshot = await dbRef.get();
+      if (!snapshot.exists || snapshot.value == null) return Right([]);
 
+      final data = Map<String, dynamic>.from(snapshot.value as Map);
       final playlists =
-          snapshot.docs
-              .map((doc) => PlayListModel.fromJson(doc.data()))
+          data.values
+              .map(
+                (json) =>
+                    PlayListModel.fromJson(Map<String, dynamic>.from(json)),
+              )
               .toList();
-
       return Right(playlists);
     } catch (e) {
       return Left("Error fetching playlists: $e");

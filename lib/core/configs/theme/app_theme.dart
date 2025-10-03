@@ -35,7 +35,7 @@ class AppTheme {
       ),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: Colors.black.withValues(alpha: .8),
+      backgroundColor: Colors.black.withValues(alpha: .4),
       contentTextStyle: const TextStyle(color: Colors.white),
     ),
   );
@@ -78,7 +78,7 @@ class AppTheme {
       ),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: Colors.white.withValues(alpha: .8),
+      backgroundColor: Colors.white.withValues(alpha: .4),
       contentTextStyle: const TextStyle(color: Colors.black),
     ),
   );
