@@ -20,13 +20,6 @@ class PlayListRepoImpl extends PlayListRepo {
   @override
   Future<Either> deletePlayList(PlayListParams param) async {
     return await getIt<PlayListFirebaseService>().deletePlayList(param);
-
-    // final res = await getIt<PlayListFirebaseService>().deletePlayList(param);
-
-    // return res.fold(
-    //   (l) => Left(l),
-    //   (r) => Right(r.toEntity()), // ✅ return entity after deletion
-    // );
   }
 
   @override
@@ -38,22 +31,12 @@ class PlayListRepoImpl extends PlayListRepo {
   }
 
   @override
-  Future<Either<String, List<PlayListEntity>>> getPlayListColllection() async {
+  Future<Either<String, List<PlayListEntity>>> getPlayListCollection() async {
     final res = await getIt<PlayListFirebaseService>().getPlayListCollection();
+
     return res.fold(
       (l) => Left(l),
       (r) => Right(r.map((model) => model.toEntity()).toList()),
     );
   }
-
-  // @override
-  // Future<Either<String, List<PlayListEntity>>> getPlayListColllection() async {
-  //   // return await getIt<PlayListFirebaseService>().getPlayListCollection();
-  //   print("Repo impl: fetching playlists...");
-  //   final res = await getIt<PlayListFirebaseService>().getPlayListCollection();
-  //   return res.fold(
-  //     (l) => Left(l),
-  //     (r) => Right(r.map((model) => model.toEntity()).toList()),
-  //   );
-  // }
 }

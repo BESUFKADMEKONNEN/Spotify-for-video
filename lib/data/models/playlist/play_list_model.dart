@@ -16,7 +16,7 @@ class PlayListModel extends PlayListEntity {
       title: json['title'],
       description: json['description'],
       thumbnailUrl: json['thumbnailUrl'],
-      createdAt: json['createdAt'],
+      createdAt: DateTime.parse(json['createdAt']),
       publishedAt: DateTime.parse(json['publishedAt']),
     );
   }

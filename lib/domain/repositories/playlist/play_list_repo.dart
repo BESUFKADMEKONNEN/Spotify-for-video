@@ -5,6 +5,6 @@ import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
 abstract class PlayListRepo {
   Future<Either<String, PlayListEntity>> addPlayList(PlayListEntity param);
   Future<Either> getPlayList(PlayListParams param);
-  Future<Either<String, List<PlayListEntity>>> getPlayListColllection();
+  Future<Either<String, List<PlayListEntity>>> getPlayListCollection();
   Future<Either> deletePlayList(PlayListParams param);
 }

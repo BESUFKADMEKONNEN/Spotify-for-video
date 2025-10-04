@@ -10,6 +10,7 @@ import 'package:spotify/presentation/home/bloc/play_list_cubit.dart';
 import 'package:spotify/presentation/home/widget/new_videos.dart';
 import 'package:spotify/presentation/home/widget/play_list.dart';
 
+//
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -17,14 +18,22 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
+// ... imports unchanged
+
 class _HomePageState extends State<HomePage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
   void initState() {
+    super.initState(); // Move super first
     _tabController = TabController(length: 4, vsync: this);
-    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
   }
 
   @override
@@ -45,57 +54,46 @@ class _HomePageState extends State<HomePage>
           body: TabBarView(
             controller: _tabController,
             children: [
-              SingleChildScrollView(
-                child: Column(
-                  children: [
-                    NewVideos(
-                      channelId: "UCCj956IF62FbT7Gouszaj9w",
-                      filterKey: "news",
-                    ),
-                    SizedBox(height: 20),
-                    PlayList(),
-                  ],
-                ),
+              _buildTabContent(
+                channelId: "UCCj956IF62FbT7Gouszaj9w",
+                filterKey: "news",
               ),
-              SingleChildScrollView(
-                child: Column(
-                  children: [
-                    NewVideos(
-                      channelId: "UCRMqQWxCWE0VMvtUElm-rEA",
-                      filterType: "audio",
-                    ),
-                    SizedBox(height: 20),
-                    PlayList(),
-                  ],
-                ),
+              _buildTabContent(
+                channelId: "UCRMqQWxCWE0VMvtUElm-rEA",
+                filterType: "audio",
               ),
-              SingleChildScrollView(
-                child: Column(
-                  children: [
-                    NewVideos(
-                      channelId: "UCStaiwu-FAgp_RC_tBiLh9A",
-                      filterKey: "music",
-                    ),
-                    SizedBox(height: 20),
-                    PlayList(),
-                  ],
-                ),
+              _buildTabContent(
+                channelId: "UCStaiwu-FAgp_RC_tBiLh9A",
+                filterKey: "music",
               ),
-              SingleChildScrollView(
-                child: Column(
-                  children: [
-                    NewVideos(
-                      channelId: "UCRpRaRS1Gb8w-NVodMVsWSQ",
-                      filterKey: "podcast",
-                    ),
-                    SizedBox(height: 20),
-                    PlayList(),
-                  ],
-                ),
+              _buildTabContent(
+                channelId: "UCRpRaRS1Gb8w-NVodMVsWSQ",
+                filterKey: "podcast",
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  // Extracted for DRY (less repetition)
+  Widget _buildTabContent({
+    required String channelId,
+    String? filterKey,
+    String? filterType,
+  }) {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          NewVideos(
+            channelId: channelId,
+            filterKey: filterKey,
+            filterType: filterType,
+          ),
+          const SizedBox(height: 20),
+          const PlayList(),
+        ],
       ),
     );
   }
@@ -149,7 +147,142 @@ class _HomePageState extends State<HomePage>
       ],
     );
   }
+
 }
+
+// class _HomePageState extends State<HomePage>
+//     with SingleTickerProviderStateMixin {
+//   late TabController _tabController;
+
+//   @override
+//   void initState() {
+//     _tabController = TabController(length: 4, vsync: this);
+//     super.initState();
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return BlocProvider(
+//       create: (_) => PlayListCubit()..getPlayListCollection(),
+//       child: Scaffold(
+//         appBar: BasicAppbar(
+//           hideBack: true,
+//           title: SvgPicture.asset(AppVectors.logo, height: 40, width: 40),
+//         ),
+//         body: NestedScrollView(
+//           headerSliverBuilder:
+//               (context, innerBoxIsScrolled) => [
+//                 SliverToBoxAdapter(child: _homeTopCard()),
+//                 SliverToBoxAdapter(child: _tabs()),
+//               ],
+//           body: TabBarView(
+//             controller: _tabController,
+//             children: [
+//               SingleChildScrollView(
+//                 child: Column(
+//                   children: [
+//                     NewVideos(
+//                       channelId: "UCCj956IF62FbT7Gouszaj9w",
+//                       filterKey: "news",
+//                     ),
+//                     SizedBox(height: 20),
+//                     PlayList(),
+//                   ],
+//                 ),
+//               ),
+//               SingleChildScrollView(
+//                 child: Column(
+//                   children: [
+//                     NewVideos(
+//                       channelId: "UCRMqQWxCWE0VMvtUElm-rEA",
+//                       filterType: "audio",
+//                     ),
+//                     SizedBox(height: 20),
+//                     PlayList(),
+//                   ],
+//                 ),
+//               ),
+//               SingleChildScrollView(
+//                 child: Column(
+//                   children: [
+//                     NewVideos(
+//                       channelId: "UCStaiwu-FAgp_RC_tBiLh9A",
+//                       filterKey: "music",
+//                     ),
+//                     SizedBox(height: 20),
+//                     PlayList(),
+//                   ],
+//                 ),
+//               ),
+//               SingleChildScrollView(
+//                 child: Column(
+//                   children: [
+//                     NewVideos(
+//                       channelId: "UCRpRaRS1Gb8w-NVodMVsWSQ",
+//                       filterKey: "podcast",
+//                     ),
+//                     SizedBox(height: 20),
+//                     PlayList(),
+//                   ],
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+
+//   Widget _homeTopCard() {
+//     return Center(
+//       child: SizedBox(
+//         height: 140,
+//         child: Stack(
+//           children: [
+//             Align(
+//               alignment: Alignment.bottomCenter,
+//               child: SvgPicture.asset(AppVectors.homeTopCard),
+//             ),
+//             Align(
+//               alignment: Alignment.bottomRight,
+//               child: Padding(
+//                 padding: const EdgeInsets.only(right: 60),
+//                 child: Image.asset(AppImages.homeArtist),
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+
+//   Widget _tabs() {
+//     return TabBar(
+//       controller: _tabController,
+//       labelColor: context.isDarkMode ? Colors.white : Colors.black,
+//       padding: EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+//       indicatorColor: AppColors.primary,
+//       tabs: [
+//         Text(
+//           "News",
+//           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+//         ),
+//         Text(
+//           "Musics",
+//           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+//         ),
+//         Text(
+//           "Videos",
+//           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+//         ),
+//         Text(
+//           "Podcast",
+//           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+//         ),
+//       ],
+//     );
+//   }
+// }
 
 // class HomePage extends StatefulWidget {
 //   const HomePage({super.key});

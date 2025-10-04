@@ -10,6 +10,6 @@ class GetPlayListCollectionUsecase
     implements Usecase<Either<String, List<PlayListEntity>>, NoParams> {
   @override
   Future<Either<String, List<PlayListEntity>>> call(NoParams params) {
-    return getIt<PlayListRepo>().getPlayListColllection();
+    return getIt<PlayListRepo>().getPlayListCollection();
   }
 }

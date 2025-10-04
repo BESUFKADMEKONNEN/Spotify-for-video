@@ -8,8 +8,8 @@ abstract class PlayListFirebaseService {
   Future<Either<String, PlayListModel>> getPlayList(PlayListParams param);
   Future<Either<String, PlayListModel>> addPlayList(PlayListModel param);
 
-  // Future<Either> addPlayList(PlayListModel param);
   Future<Either<String, bool>> deletePlayList(PlayListParams param);
+  // Future<Either> addPlayList(PlayListModel param);
 }
 
 class PlayListFirebaseServiceImpl extends PlayListFirebaseService {
@@ -73,38 +73,23 @@ class PlayListFirebaseServiceImpl extends PlayListFirebaseService {
       }
 
       final data = Map<String, dynamic>.from(snapshot.value as Map);
-      final playlists =
-          data.values
-              .map(
-                (json) =>
-                    PlayListModel.fromJson(Map<String, dynamic>.from(json)),
-              )
-              .toList();
+
+      final playlists = <PlayListModel>[];
+
+      for (int i = 0; i < data.values.length; i++) {
+        final jsonRaw = data.values.elementAt(i);
+        try {
+          final json = Map<String, dynamic>.from(jsonRaw as Map);
+          final model = PlayListModel.fromJson(json);
+          playlists.add(model);
+        } catch (itemError) {
+          return Left(itemError.toString());
+        }
+      }
 
       return Right(playlists);
     } catch (e) {
       return Left("Error fetching playlists: $e");
     }
   }
-
-  // @override
-  // Future<Either<String, List<PlayListModel>>> getPlayListCollection() async {
-  //   try {
-  //     print("Repo: fetching playlists...");
-  //     final snapshot = await dbRef.get();
-  //     if (!snapshot.exists || snapshot.value == null) return Right([]);
-  //     final data = Map<String, dynamic>.from(snapshot.value as Map);
-  //     final playlists =
-  //         data.values
-  //             .map(
-  //               (json) =>
-  //                   PlayListModel.fromJson(Map<String, dynamic>.from(json)),
-  //             )
-  //             .toList();
-  //     print("first: ${playlists[0].id}");
-  //     return Right(playlists);
-  //   } catch (e) {
-  //     return Left("Error fetching playlists: $e");
-  //   }
-  // }
 }

@@ -7,6 +7,7 @@ import 'package:spotify/presentation/home/bloc/play_list_cubit.dart';
 import 'package:spotify/presentation/home/bloc/play_list_state.dart';
 import 'package:spotify/presentation/player/page/player.dart';
 
+//
 class PlayList extends StatelessWidget {
   const PlayList({super.key});
 
@@ -14,7 +15,6 @@ class PlayList extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<PlayListCubit, PlayListState>(
       builder: (context, state) {
-        print("sta : $state");
         if (state is PlayListLoading) {
           return Container(
             alignment: Alignment.center,
@@ -22,6 +22,27 @@ class PlayList extends StatelessWidget {
           );
         }
         if (state is PlayListLoaded) {
+          if (state.songs.isEmpty) {
+            return Column(
+              children: [
+                Container(
+                  height: 200,
+                  alignment: Alignment.center,
+                  child: const Text(
+                    'No playlists yet. Add from videos above!',
+                    style: TextStyle(fontSize: 16, color: Colors.grey),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ElevatedButton(
+                  onPressed:
+                      () =>
+                          context.read<PlayListCubit>().getPlayListCollection(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            );
+          }
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Column(
@@ -29,7 +50,7 @@ class PlayList extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
+                    const Text(
                       "Playlist",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
@@ -41,7 +62,7 @@ class PlayList extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.w400,
                         fontSize: 14,
-                        color: Color(0xffC6C6C6),
+                        color: const Color(0xffC6C6C6),
                       ),
                     ),
                   ],
@@ -52,7 +73,27 @@ class PlayList extends StatelessWidget {
             ),
           );
         }
-
+        if (state is PlayListLoadFailure) {
+          // Assuming your state has this
+          return Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                const Text(
+                  'Failed to load playlists. Try again?',
+                  style: TextStyle(color: Colors.red),
+                ),
+                const SizedBox(height: 10),
+                ElevatedButton(
+                  onPressed:
+                      () =>
+                          context.read<PlayListCubit>().getPlayListCollection(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          );
+        }
         return Container();
       },
     );

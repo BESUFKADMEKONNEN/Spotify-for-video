@@ -15,8 +15,6 @@ class Player extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("my id: ${songEntity.id}");
-
     return Scaffold(
       appBar: BasicAppbar(
         title: Text("Now Playing", style: TextStyle(fontSize: 18)),
@@ -45,7 +43,6 @@ class Player extends StatelessWidget {
     );
   }
 
- 
   Widget _songDetail(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

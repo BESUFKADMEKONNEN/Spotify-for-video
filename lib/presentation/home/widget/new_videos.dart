@@ -69,36 +69,6 @@ class NewVideos extends StatelessWidget {
                   builder: (context) => Player(songEntity: param),
                 ),
               );
-              // var result = await getIt.call<AddPlayListUsecase>().call(
-              //   PlayListEntity(
-              //     id: songs[index].id,
-              //     title: songs[index].title,
-              //     description: songs[index].description,
-              //     publishedAt: songs[index].publishedAt,
-              //     channelTitle: songs[index].channelTitle,
-              //     thumbnailUrl: songs[index].thumbnailUrl,
-              //   ),
-              // );
-              // result.fold(
-              //   (l) {
-              //     ScaffoldMessenger.of(context).clearSnackBars();
-              //     ScaffoldMessenger.of(context).showSnackBar(
-              //       DynamicSnackbar.buildSnackBar(
-              //         message: l,
-              //         type: SnackBarType.error,
-              //       ),
-              //     );
-              //   },
-              //   (r) {
-              //     ScaffoldMessenger.of(context).clearSnackBars();
-              //     ScaffoldMessenger.of(context).showSnackBar(
-              //       DynamicSnackbar.buildSnackBar(
-              //         message: "Play List added Sucessfully",
-              //         type: SnackBarType.success,
-              //       ),
-              //     );
-              //   },
-              // );
             },
             child: SizedBox(
               width: 160,

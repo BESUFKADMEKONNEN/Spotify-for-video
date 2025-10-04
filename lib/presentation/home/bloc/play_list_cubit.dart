@@ -22,10 +22,7 @@ class PlayListCubit extends Cubit<PlayListState> {
 
   Future<void> getPlayListCollection() async {
     try {
-      final req = NoParams();
-
-      var res = await getIt<GetPlayListCollectionUsecase>().call(req);
-
+      final res = await getIt<GetPlayListCollectionUsecase>().call(NoParams());
       res.fold(
         (l) => emit(PlayListLoadFailure()),
         (r) => emit(PlayListLoaded(songs: r)),
@@ -45,10 +42,10 @@ class PlayListCubit extends Cubit<PlayListState> {
       createdAt: DateTime.now(),
     );
     var res = await getIt<AddPlayListUsecase>().call(req);
-    res.fold(
-      (l) => emit(PlayListLoadFailure()),
-      (r) => emit(PlayListLoaded(songs: r)),
-    );
+    res.fold((l) => emit(PlayListLoadFailure()), (r) async {
+      await getPlayListCollection();
+      return emit(PlayListLoaded(songs: r));
+    });
   }
 
   Future<void> deletePlayList(String playListId) async {
