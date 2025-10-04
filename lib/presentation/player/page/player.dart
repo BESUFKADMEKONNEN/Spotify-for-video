@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:spotify/common/helpers/is_dark_mode.dart';
 import 'package:spotify/common/widgets/appbar/basic_appbar.dart';
+import 'package:spotify/common/widgets/snackbar/dynamic_snack_bar.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
 import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
+import 'package:spotify/domain/usecases/playlist/add_play_list_usecase.dart';
 import 'package:spotify/presentation/player/widget/song_cover.dart';
+import 'package:spotify/service_locator.dart';
 
 class Player extends StatelessWidget {
   final PlayListEntity songEntity;
@@ -12,6 +15,8 @@ class Player extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("my id: ${songEntity.id}");
+
     return Scaffold(
       appBar: BasicAppbar(
         title: Text("Now Playing", style: TextStyle(fontSize: 18)),
@@ -148,7 +153,38 @@ class Player extends StatelessWidget {
               ),
             ),
             IconButton(
-              onPressed: () {},
+              onPressed: () async {
+                var result = await getIt.call<AddPlayListUsecase>().call(
+                  PlayListEntity(
+                    id: songEntity.id,
+                    title: songEntity.title,
+                    description: songEntity.description,
+                    publishedAt: songEntity.publishedAt,
+                    channelTitle: songEntity.channelTitle,
+                    thumbnailUrl: songEntity.thumbnailUrl,
+                  ),
+                );
+                result.fold(
+                  (l) {
+                    ScaffoldMessenger.of(context).clearSnackBars();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      DynamicSnackbar.buildSnackBar(
+                        message: l,
+                        type: SnackBarType.error,
+                      ),
+                    );
+                  },r
+                  (r) {
+                    ScaffoldMessenger.of(context).clearSnackBars();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      DynamicSnackbar.buildSnackBar(
+                        message: "Play List added Sucessfully",
+                        type: SnackBarType.success,
+                      ),
+                    );
+                  },
+                );
+              },
               icon: Icon(
                 Icons.favorite_border,
                 size: 28,

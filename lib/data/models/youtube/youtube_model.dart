@@ -16,9 +16,18 @@ class YouTubeActivityModel extends YouTubeActivityEntity {
     final thumbnails = snippet['thumbnails'];
     final defaultThumb =
         thumbnails['default'] ?? thumbnails['medium'] ?? thumbnails['high'];
+    final contentDetails = json['contentDetails'];
+
+    String videoId = '';
+    if (contentDetails['upload'] != null) {
+      videoId = contentDetails['upload']['videoId'];
+    } else if (contentDetails['playlistItem'] != null) {
+      videoId = contentDetails['playlistItem']['resourceId']['videoId'];
+    }
 
     return YouTubeActivityModel(
-      id: json['id'],
+      // id: json['id'],
+      id: videoId,
       title: snippet['title'],
       description: snippet['description'],
       thumbnailUrl: defaultThumb['url'],
