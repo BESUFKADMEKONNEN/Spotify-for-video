@@ -59,7 +59,7 @@ class NewVideos extends StatelessWidget {
                 id: songs[index].id,
                 title: songs[index].title,
                 description: songs[index].description,
-                channelTitle: songs[index].channelTitle,
+                createdAt: DateTime.now(),
                 publishedAt: songs[index].publishedAt,
                 thumbnailUrl: songs[index].thumbnailUrl,
               );

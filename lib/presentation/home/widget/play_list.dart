@@ -14,6 +14,7 @@ class PlayList extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<PlayListCubit, PlayListState>(
       builder: (context, state) {
+        print("sta : $state");
         if (state is PlayListLoading) {
           return Container(
             alignment: Alignment.center,

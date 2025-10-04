@@ -39,10 +39,10 @@ class PlayListCubit extends Cubit<PlayListState> {
     final req = PlayListEntity(
       id: param.id,
       title: param.title,
-      channelTitle: param.channelTitle,
       description: param.description,
       publishedAt: param.publishedAt,
       thumbnailUrl: param.thumbnailUrl,
+      createdAt: DateTime.now(),
     );
     var res = await getIt<AddPlayListUsecase>().call(req);
     res.fold(
