@@ -13,6 +13,8 @@ class PlayList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    updatePlayList() => {context.read<PlayListCubit>().getPlayListCollection()};
+
     return BlocBuilder<PlayListCubit, PlayListState>(
       builder: (context, state) {
         if (state is PlayListLoading) {
@@ -35,10 +37,8 @@ class PlayList extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 ElevatedButton(
-                  onPressed:
-                      () =>
-                          context.read<PlayListCubit>().getPlayListCollection(),
-                  child: const Text('Retry'),
+                  onPressed: () => updatePlayList(),
+                  child: const Text('Refresh'),
                 ),
               ],
             );
@@ -79,15 +79,13 @@ class PlayList extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                const Text(
-                  'Failed to load playlists. Try again?',
+                Text(
+                  'Failed to load: ${state.failure ?? "Unknown error"}. Try again?',
                   style: TextStyle(color: Colors.red),
                 ),
                 const SizedBox(height: 10),
                 ElevatedButton(
-                  onPressed:
-                      () =>
-                          context.read<PlayListCubit>().getPlayListCollection(),
+                  onPressed: () => updatePlayList(),
                   child: const Text('Retry'),
                 ),
               ],

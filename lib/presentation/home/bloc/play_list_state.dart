@@ -9,4 +9,7 @@ class PlayListLoaded extends PlayListState {
   PlayListLoaded({required this.songs});
 }
 
-class PlayListLoadFailure extends PlayListState {}
+class PlayListLoadFailure extends PlayListState {
+  final String? failure;
+  PlayListLoadFailure({this.failure});
+}
