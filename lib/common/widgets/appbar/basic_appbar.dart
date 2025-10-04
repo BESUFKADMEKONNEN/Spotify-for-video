@@ -3,14 +3,21 @@ import 'package:spotify/common/helpers/is_dark_mode.dart';
 
 class BasicAppbar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? title;
+  final Widget? action;
   final bool hideBack;
-  const BasicAppbar({super.key, this.title, this.hideBack = false});
+  const BasicAppbar({
+    super.key,
+    this.title,
+    this.hideBack = false,
+    this.action,
+  });
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
       elevation: 0,
       centerTitle: true,
+      actions: [action ?? Container()],
       title: title,
       backgroundColor: Colors.transparent,
       leading:

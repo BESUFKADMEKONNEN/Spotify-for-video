@@ -1,4 +1,4 @@
-import 'package:spotify/domain/entities/playlist/Play_list_entity.dart';
+import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
 
 class PlayListModel extends PlayListEntity {
   PlayListModel({
@@ -10,17 +10,33 @@ class PlayListModel extends PlayListEntity {
     required super.publishedAt,
   });
 
+  // factory PlayListModel.fromJson(Map<String, dynamic> json) {
+  //   return PlayListModel(
+  //     id: json['id'] ?? '',
+  //     title: json['title'] ?? '',
+  //     description: json['description'] ?? '',
+  //     thumbnailUrl: json['thumbnailUrl'] ?? '',
+  //     channelTitle: json['channelTitle'] ?? '',
+  //     publishedAt:
+  //         json['publishedAt'] != null
+  //             ? DateTime.parse(json['publishedAt'])
+  //             : DateTime.now(),
+  //   );
+  // }
   factory PlayListModel.fromJson(Map<String, dynamic> json) {
+    final snippet = json['snippet'];
+    final thumbnails = snippet['thumbnails'];
+
+    final thumb =
+        thumbnails['high'] ?? thumbnails['medium'] ?? thumbnails['default'];
+
     return PlayListModel(
-      id: json['id'] ?? '',
-      title: json['title'] ?? '',
-      description: json['description'] ?? '',
-      thumbnailUrl: json['thumbnailUrl'] ?? '',
-      channelTitle: json['channelTitle'] ?? '',
-      publishedAt:
-          json['publishedAt'] != null
-              ? DateTime.parse(json['publishedAt'])
-              : DateTime.now(),
+      id: json['id'],
+      title: snippet['title'],
+      description: snippet['description'],
+      thumbnailUrl: thumb['url'],
+      channelTitle: snippet['channelTitle'],
+      publishedAt: DateTime.parse(snippet['publishedAt']),
     );
   }
 

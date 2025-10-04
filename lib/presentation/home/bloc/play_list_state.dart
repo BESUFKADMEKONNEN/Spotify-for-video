@@ -1,4 +1,4 @@
-import 'package:spotify/domain/entities/playlist/Play_list_entity.dart';
+import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
 
 abstract class PlayListState {}
 

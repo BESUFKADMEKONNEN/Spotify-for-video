@@ -33,6 +33,10 @@ class YouTubeVideoServiceImpl extends YouTubeVideoService {
       final response = await http.get(url);
       if (response.statusCode == 200) {
         final jsonData = json.decode(response.body);
+
+        print('Raw YouTube API response:');
+        print(const JsonEncoder.withIndent('  ').convert(jsonData));
+
         final items = jsonData['items'] as List;
 
         final entities =

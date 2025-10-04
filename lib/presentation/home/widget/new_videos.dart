@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spotify/common/helpers/is_dark_mode.dart';
-import 'package:spotify/common/widgets/snackbar/dynamic_snack_bar.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
-import 'package:spotify/domain/entities/playlist/Play_list_entity.dart';
+import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
 import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
-import 'package:spotify/domain/usecases/playlist/add_play_list_usecase.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_cubit.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_state.dart';
-import 'package:spotify/service_locator.dart';
+import 'package:spotify/presentation/player/page/player.dart';
 
 class NewVideos extends StatelessWidget {
   final String channelId;
@@ -57,36 +55,50 @@ class NewVideos extends StatelessWidget {
       itemBuilder:
           (context, index) => InkWell(
             onTap: () async {
-              var result = await getIt.call<AddPlayListUsecase>().call(
-                PlayListEntity(
-                  id: songs[index].id,
-                  title: songs[index].title,
-                  description: songs[index].description,
-                  publishedAt: songs[index].publishedAt,
-                  channelTitle: songs[index].channelTitle,
-                  thumbnailUrl: songs[index].thumbnailUrl,
+              var param = PlayListEntity(
+                id: songs[index].id,
+                title: songs[index].title,
+                description: songs[index].description,
+                channelTitle: songs[index].channelTitle,
+                publishedAt: songs[index].publishedAt,
+                thumbnailUrl: songs[index].thumbnailUrl,
+              );
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => Player(songEntity: param),
                 ),
               );
-              result.fold(
-                (l) {
-                  ScaffoldMessenger.of(context).clearSnackBars();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    DynamicSnackbar.buildSnackBar(
-                      message: l,
-                      type: SnackBarType.error,
-                    ),
-                  );
-                },
-                (r) {
-                  ScaffoldMessenger.of(context).clearSnackBars();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    DynamicSnackbar.buildSnackBar(
-                      message: "Play List added Sucessfully",
-                      type: SnackBarType.success,
-                    ),
-                  );
-                },
-              );
+              // var result = await getIt.call<AddPlayListUsecase>().call(
+              //   PlayListEntity(
+              //     id: songs[index].id,
+              //     title: songs[index].title,
+              //     description: songs[index].description,
+              //     publishedAt: songs[index].publishedAt,
+              //     channelTitle: songs[index].channelTitle,
+              //     thumbnailUrl: songs[index].thumbnailUrl,
+              //   ),
+              // );
+              // result.fold(
+              //   (l) {
+              //     ScaffoldMessenger.of(context).clearSnackBars();
+              //     ScaffoldMessenger.of(context).showSnackBar(
+              //       DynamicSnackbar.buildSnackBar(
+              //         message: l,
+              //         type: SnackBarType.error,
+              //       ),
+              //     );
+              //   },
+              //   (r) {
+              //     ScaffoldMessenger.of(context).clearSnackBars();
+              //     ScaffoldMessenger.of(context).showSnackBar(
+              //       DynamicSnackbar.buildSnackBar(
+              //         message: "Play List added Sucessfully",
+              //         type: SnackBarType.success,
+              //       ),
+              //     );
+              //   },
+              // );
             },
             child: SizedBox(
               width: 160,
@@ -98,7 +110,6 @@ class NewVideos extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30),
                       image: DecorationImage(
-                        
                         fit: BoxFit.cover,
                         image: NetworkImage(songs[index].thumbnailUrl),
                       ),

@@ -2,7 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:spotify/data/models/playlist/play_list_model.dart';
 import 'package:spotify/data/models/playlist/play_list_params.dart';
 import 'package:spotify/data/sources/playlist/play_list_firebase_service.dart';
-import 'package:spotify/domain/entities/playlist/Play_list_entity.dart';
+import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
 import 'package:spotify/domain/repositories/playlist/play_list_repo.dart';
 import 'package:spotify/service_locator.dart';
 
@@ -39,7 +39,6 @@ class PlayListRepoImpl extends PlayListRepo {
 
   @override
   Future<Either<String, List<PlayListEntity>>> getPlayListColllection() async {
-    print("Repo impl: fetching playlists...😚");
     final res = await getIt<PlayListFirebaseService>().getPlayListCollection();
     return res.fold(
       (l) => Left(l),

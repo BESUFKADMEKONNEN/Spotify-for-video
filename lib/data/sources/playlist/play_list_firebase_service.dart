@@ -63,31 +63,29 @@ class PlayListFirebaseServiceImpl extends PlayListFirebaseService {
     }
   }
 
-@override
-Future<Either<String, List<PlayListModel>>> getPlayListCollection() async {
-  try {
-    print("Repo: starting to fetch playlists...");
-    final snapshot = await dbRef.get();
-    print("Repo: snapshot received");
+  @override
+  Future<Either<String, List<PlayListModel>>> getPlayListCollection() async {
+    try {
+      final snapshot = await dbRef.get();
 
-    if (!snapshot.exists || snapshot.value == null) {
-      print("Repo: no playlists found");
-      return Right([]);
+      if (!snapshot.exists || snapshot.value == null) {
+        return Right([]);
+      }
+
+      final data = Map<String, dynamic>.from(snapshot.value as Map);
+      final playlists =
+          data.values
+              .map(
+                (json) =>
+                    PlayListModel.fromJson(Map<String, dynamic>.from(json)),
+              )
+              .toList();
+
+      return Right(playlists);
+    } catch (e) {
+      return Left("Error fetching playlists: $e");
     }
-
-    final data = Map<String, dynamic>.from(snapshot.value as Map);
-    final playlists = data.values
-        .map((json) => PlayListModel.fromJson(Map<String, dynamic>.from(json)))
-        .toList();
-
-    print("Repo: first playlist id: ${playlists[0].id}");
-    return Right(playlists);
-  } catch (e, st) {
-    print("Repo fetch exception: $e\n$st");
-    return Left("Error fetching playlists: $e");
   }
-}
-
 
   // @override
   // Future<Either<String, List<PlayListModel>>> getPlayListCollection() async {
@@ -109,7 +107,4 @@ Future<Either<String, List<PlayListModel>>> getPlayListCollection() async {
   //     return Left("Error fetching playlists: $e");
   //   }
   // }
-
-
-
 }
