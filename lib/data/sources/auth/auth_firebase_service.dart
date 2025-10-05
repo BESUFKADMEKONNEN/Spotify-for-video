@@ -20,10 +20,21 @@ class AuthFirebaseServiceImpl extends AuthFirebaseService {
     } on FirebaseException catch (e) {
       String message = "";
       if (e.code == "invalid-email") {
+        message = "The email address is invalid.";
+      } else if (e.code == "user-not-found") {
         message = "No user found with this email.";
+      } else if (e.code == "wrong-password") {
+        message = "Incorrect password. Please try again.";
+      } else if (e.code == "user-disabled") {
+        message = "This account has been disabled.";
       } else if (e.code == "invalid-credential") {
-        message = "Invalid credentials provided, Please use the correct one.";
+        message = "Invalid credentials provided, please check.";
+      } else if (e.message != null) {
+        message = e.message!;
+      } else {
+        message = "An unknown error occurred. Please try again.";
       }
+
       return Left(message);
     }
   }
@@ -40,9 +51,13 @@ class AuthFirebaseServiceImpl extends AuthFirebaseService {
     } on FirebaseException catch (e) {
       String message = "";
       if (e.code == "weak-password") {
-        message = "The password is provided is too weak.";
+        message = "The password provided is too weak.";
       } else if (e.code == "email-already-in-use") {
-        message = "The email is already used, Try other email.";
+        message = "The email is already used, try another one.";
+      } else if (e.message != null) {
+        message = e.message!;
+      } else {
+        message = "An unknown error occurred.";
       }
       return Left(message);
     }

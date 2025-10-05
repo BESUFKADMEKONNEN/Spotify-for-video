@@ -3,101 +3,102 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spotify/common/helpers/is_dark_mode.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
 import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
+import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
+import 'package:spotify/presentation/home/bloc/get_youtube_cubit.dart';
+import 'package:spotify/presentation/home/bloc/get_youtube_state.dart';
 import 'package:spotify/presentation/home/bloc/play_list_cubit.dart';
-import 'package:spotify/presentation/home/bloc/play_list_state.dart';
 import 'package:spotify/presentation/player/page/player.dart';
 
 //
 class PlayList extends StatelessWidget {
-  const PlayList({super.key});
+  final String channelId;
+  final String? filterKey;
+  final String? filterType;
+  const PlayList({
+    super.key,
+    required this.channelId,
+    this.filterKey,
+    this.filterType,
+  });
 
   @override
   Widget build(BuildContext context) {
     updatePlayList() => {context.read<PlayListCubit>().getPlayListCollection()};
 
-    return BlocBuilder<PlayListCubit, PlayListState>(
-      builder: (context, state) {
-        if (state is PlayListLoading) {
-          return Container(
-            alignment: Alignment.center,
-            child: CircularProgressIndicator(),
-          );
-        }
-        if (state is PlayListLoaded) {
-          if (state.songs.isEmpty) {
-            return Column(
-              children: [
-                Container(
-                  height: 200,
-                  alignment: Alignment.center,
-                  child: const Text(
-                    'No playlists yet. Add from videos above!',
-                    style: TextStyle(fontSize: 16, color: Colors.grey),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                ElevatedButton(
-                  onPressed: () => updatePlayList(),
-                  child: const Text('Refresh'),
-                ),
-              ],
+    return BlocProvider(
+      create:
+          (context) =>
+              (GetYoutubeCubit()..getNewVideos(
+                channelId,
+                filterKey: filterKey ?? "",
+                filtertype: filterType ?? "",
+                maxResults: 20,
+              )),
+      child: BlocBuilder<GetYoutubeCubit, GetYoutubeState>(
+        builder: (context, state) {
+          if (state is GetYoutubeLoading) {
+            return Container(
+              alignment: Alignment.center,
+              child: CircularProgressIndicator(),
             );
           }
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      "Playlist",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
+          if (state is GetYoutubeLoaded) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        "Playlist",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                        ),
                       ),
-                    ),
-                    Text(
-                      "See More",
-                      style: TextStyle(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: const Color(0xffC6C6C6),
+                      Text(
+                        "See More",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 14,
+                          color: const Color(0xffC6C6C6),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                _song(state.songs),
-              ],
-            ),
-          );
-        }
-        if (state is PlayListLoadFailure) {
-          // Assuming your state has this
-          return Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              children: [
-                Text(
-                  'Failed to load: ${state.failure ?? "Unknown error"}. Try again?',
-                  style: TextStyle(color: Colors.red),
-                ),
-                const SizedBox(height: 10),
-                ElevatedButton(
-                  onPressed: () => updatePlayList(),
-                  child: const Text('Retry'),
-                ),
-              ],
-            ),
-          );
-        }
-        return Container();
-      },
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  _song(state.songs),
+                ],
+              ),
+            );
+          }
+          if (state is GetYoutubeLoadFailure) {
+            // Assuming your state has this
+            return Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                children: [
+                  Text(
+                    'Failed to load: Please Try again',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: () => updatePlayList(),
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            );
+          }
+          return Container();
+        },
+      ),
     );
   }
 
-  Widget _song(List<PlayListEntity> songs) {
+  Widget _song(List<YouTubeActivityEntity> songs) {
     return ListView.separated(
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
@@ -106,10 +107,18 @@ class PlayList extends StatelessWidget {
       itemBuilder:
           (context, index) => InkWell(
             onTap: () async {
+              var param = PlayListEntity(
+                id: songs[index].id,
+                title: songs[index].title,
+                description: songs[index].description,
+                createdAt: DateTime.now(),
+                publishedAt: songs[index].publishedAt,
+                thumbnailUrl: songs[index].thumbnailUrl,
+              );
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => Player(songEntity: songs[index]),
+                  builder: (context) => Player(songEntity: param),
                 ),
               );
             },

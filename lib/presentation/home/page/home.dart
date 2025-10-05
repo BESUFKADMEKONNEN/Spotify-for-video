@@ -92,7 +92,11 @@ class _HomePageState extends State<HomePage>
             filterType: filterType,
           ),
           const SizedBox(height: 20),
-          const PlayList(),
+          PlayList(
+            channelId: channelId,
+            filterKey: filterKey,
+            filterType: filterType,
+          ),
         ],
       ),
     );
@@ -147,7 +151,6 @@ class _HomePageState extends State<HomePage>
       ],
     );
   }
-
 }
 
 // class _HomePageState extends State<HomePage>

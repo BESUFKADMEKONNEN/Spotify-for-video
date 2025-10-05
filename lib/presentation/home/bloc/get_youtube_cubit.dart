@@ -15,7 +15,7 @@ class GetYoutubeCubit extends Cubit<GetYoutubeState> {
   }) async {
     final req = YouTubeVideoParam(
       channelId: channelId,
-      maxResults: 10,
+      maxResults: maxResults,
       filterKey: filterKey,
       filtertype: filtertype,
     );
