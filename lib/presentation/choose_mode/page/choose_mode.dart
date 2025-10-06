@@ -3,11 +3,14 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:spotify/common/helpers/no_params.dart';
 import 'package:spotify/common/widgets/button/basic_app_button.dart';
 import 'package:spotify/core/configs/assets/app_images.dart';
 import 'package:spotify/core/configs/assets/app_vectors.dart';
+import 'package:spotify/domain/usecases/local_service/onboarding_shown_usecase.dart';
 import 'package:spotify/presentation/auth/page/signin_or_signup.dart';
 import 'package:spotify/presentation/choose_mode/bloc/theme_cubit.dart';
+import 'package:spotify/service_locator.dart';
 
 class ChooseMode extends StatelessWidget {
   const ChooseMode({super.key});
@@ -128,7 +131,9 @@ class ChooseMode extends StatelessWidget {
                 ),
                 const SizedBox(height: 50),
                 BasicAppButton(
-                  onPressed: () {
+                  onPressed: () async {
+                    await getIt<SetOnboardingShownUsecase>().call(NoParams());
+                    if (!context.mounted) return;
                     Navigator.push(
                       context,
                       MaterialPageRoute(builder: (context) => SigninOrSignup()),

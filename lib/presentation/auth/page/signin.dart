@@ -5,6 +5,8 @@ import 'package:spotify/common/widgets/button/basic_app_button.dart';
 import 'package:spotify/common/widgets/snackbar/dynamic_snack_bar.dart';
 import 'package:spotify/core/configs/assets/app_vectors.dart';
 import 'package:spotify/data/models/auth/signin_user_req.dart';
+import 'package:spotify/domain/entities/auth/user_auth_entity.dart';
+import 'package:spotify/domain/usecases/local_service/cache_user_usecase.dart';
 import 'package:spotify/domain/usecases/auth/signin_usecase.dart';
 import 'package:spotify/presentation/auth/page/signup.dart';
 import 'package:spotify/presentation/home/page/home.dart';
@@ -54,7 +56,31 @@ class SigninPage extends StatelessWidget {
                         ),
                       );
                     },
-                    (r) {
+                    (r) async {
+                      final cacheResult = await getIt<CacheUserUsecase>().call(
+                        UserAuthEntity(
+                          displayName: r.displayName,
+                          email: r.email,
+                          uid: r.uid,
+                        ),
+                      );
+
+                      cacheResult.fold(
+                        (l) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            DynamicSnackbar.buildSnackBar(
+                              message: "Failed to cache user: $l",
+                              type: SnackBarType.error,
+                            ),
+                          );
+                          return;
+                        },
+                        (r) {
+                          print("User cached successfully");
+                        },
+                      );
+
+                      if (!context.mounted) return;
                       Navigator.pushAndRemoveUntil(
                         context,
                         MaterialPageRoute(

@@ -5,6 +5,7 @@ import 'package:spotify/common/widgets/button/basic_app_button.dart';
 import 'package:spotify/common/widgets/snackbar/dynamic_snack_bar.dart';
 import 'package:spotify/core/configs/assets/app_vectors.dart';
 import 'package:spotify/data/models/auth/create_user_req.dart';
+import 'package:spotify/domain/usecases/local_service/cache_user_usecase.dart';
 import 'package:spotify/domain/usecases/auth/signup_usecase.dart';
 import 'package:spotify/presentation/auth/page/signin.dart';
 import 'package:spotify/presentation/home/page/home.dart';
@@ -58,6 +59,7 @@ class SignupPage extends StatelessWidget {
                       );
                     },
                     (r) {
+                      getIt.call<CacheUserUsecase>.call();
                       Navigator.pushAndRemoveUntil(
                         context,
                         MaterialPageRoute(
