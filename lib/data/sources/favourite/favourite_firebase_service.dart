@@ -9,13 +9,11 @@ abstract class FavouriteFirebaseService {
   Future<Either<String, FavouriteModel>> addFavourite(FavouriteModel param);
 
   Future<Either<String, bool>> deleteFavourite(FavouriteParams param);
-  // Future<Either> addPlayList(PlayListModel param);
 }
 
 class FavouriteFirebaseServiceImpl extends FavouriteFirebaseService {
-  // final FirebaseFirestore firestore = FirebaseFirestore.instance;
   final DatabaseReference dbRef = FirebaseDatabase.instance.ref().child(
-    "playlists",
+    "favourite",
   );
 
   @override

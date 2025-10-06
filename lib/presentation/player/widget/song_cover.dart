@@ -18,23 +18,38 @@ class SongCover extends StatefulWidget {
 }
 
 class _SongCoverState extends State<SongCover> {
-  bool firstLoad = true;
   bool isPlaying = false;
   bool showPlayIcon = false;
   late YoutubePlayerController _controller;
   late int currentIndex;
   late FavouriteEntity currentMusic;
 
+  Duration lastPosition = Duration.zero;
+
   @override
   void initState() {
     super.initState();
-    // firstLoad = true;
     currentIndex = widget.current;
     currentMusic = widget.playlist[currentIndex];
+    _initController(currentMusic.id);
+  }
+
+  void _initController(String videoId) {
     _controller = YoutubePlayerController(
-      initialVideoId: currentMusic.id,
+      initialVideoId: videoId,
       flags: const YoutubePlayerFlags(autoPlay: true, mute: false),
     );
+
+    _controller.addListener(() {
+      if (_controller.value.isPlaying) {
+        setState(() {
+          isPlaying = true;
+          lastPosition = _controller.value.position;
+        });
+      } else {
+        isPlaying = false;
+      }
+    });
   }
 
   @override
@@ -50,9 +65,7 @@ class _SongCoverState extends State<SongCover> {
       _controller.play();
     }
     setState(() {
-      isPlaying = !isPlaying;
       showPlayIcon = true;
-      firstLoad = false;
     });
     Future.delayed(const Duration(milliseconds: 800), () {
       if (mounted) setState(() => showPlayIcon = false);
@@ -61,56 +74,25 @@ class _SongCoverState extends State<SongCover> {
 
   void _next() {
     if (currentIndex < widget.playlist.length - 1) {
-      currentIndex++;
-      currentMusic = widget.playlist[currentIndex];
-
-      // destroy
-      _controller.pause();
-      _controller.dispose();
-
-      // create
-      _controller = YoutubePlayerController(
-        initialVideoId: currentMusic.id,
-        flags: const YoutubePlayerFlags(autoPlay: false, mute: false),
-      );
-
-      setState(() {
-        isPlaying = false;
-        showPlayIcon = true;
-        firstLoad = true;
-      });
-
-      Future.delayed(const Duration(milliseconds: 800), () {
-        if (mounted) setState(() => showPlayIcon = false);
-      });
+      _loadNewSong(++currentIndex);
     }
   }
 
   void _previous() {
     if (currentIndex > 0) {
-      currentIndex--;
-      currentMusic = widget.playlist[currentIndex];
-
-      // destroy
-      _controller.pause();
-      _controller.dispose();
-
-      // create
-      _controller = YoutubePlayerController(
-        initialVideoId: currentMusic.id,
-        flags: const YoutubePlayerFlags(autoPlay: false, mute: false),
-      );
-
-      setState(() {
-        isPlaying = false;
-        showPlayIcon = true;
-        firstLoad = true;
-      });
-
-      Future.delayed(const Duration(milliseconds: 800), () {
-        if (mounted) setState(() => showPlayIcon = false);
-      });
+      _loadNewSong(--currentIndex);
     }
+  }
+
+  void _loadNewSong(int newIndex) {
+    setState(() {
+      currentMusic = widget.playlist[newIndex];
+      lastPosition = Duration.zero;
+      isPlaying = false;
+    });
+
+    // Instead of full dispose & recreate, just load new video
+    _controller.load(currentMusic.id);
   }
 
   @override
@@ -125,32 +107,17 @@ class _SongCoverState extends State<SongCover> {
       width: double.infinity,
       child: Stack(
         children: [
-          if (!firstLoad)
-            Positioned.fill(
-              child: YoutubePlayer(
-                controller: _controller,
-                showVideoProgressIndicator: true,
-                progressIndicatorColor: Colors.red,
-                progressColors: const ProgressBarColors(
-                  playedColor: Colors.red,
-                  handleColor: Colors.redAccent,
-                ),
+          Positioned.fill(
+            child: YoutubePlayer(
+              controller: _controller,
+              showVideoProgressIndicator: true,
+              progressIndicatorColor: Colors.red,
+              progressColors: const ProgressBarColors(
+                playedColor: Colors.red,
+                handleColor: Colors.redAccent,
               ),
             ),
-          if (firstLoad)
-            Positioned.fill(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(50),
-                child: FittedBox(
-                  fit: BoxFit.cover,
-                  child: Image.network(
-                    currentMusic.thumbnailUrl,
-                    width: double.infinity,
-                    height: height,
-                  ),
-                ),
-              ),
-            ),
+          ),
           if (showPlayIcon)
             Align(
               alignment: Alignment.center,

@@ -13,11 +13,14 @@ class AuthFirebaseServiceImpl extends AuthFirebaseService {
   @override
   Future<Either> signin(SigninUserReq signinUserReq) async {
     try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
+      final userCred = await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: signinUserReq.email,
         password: signinUserReq.password,
       );
-      return Right("Signin was Successfull");
+      final uid = userCred.user?.uid;
+      if (uid == null) return Left("Signin failed: User ID not found");
+
+      return Right(uid);
     } on FirebaseException catch (e) {
       String message = "";
       if (e.code == "invalid-email") {
