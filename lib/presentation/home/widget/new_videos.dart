@@ -55,18 +55,33 @@ class NewVideos extends StatelessWidget {
       itemBuilder:
           (context, index) => InkWell(
             onTap: () async {
-              var param = PlayListEntity(
-                id: songs[index].id,
-                title: songs[index].title,
-                description: songs[index].description,
-                createdAt: DateTime.now(),
-                publishedAt: songs[index].publishedAt,
-                thumbnailUrl: songs[index].thumbnailUrl,
-              );
+              // var param = PlayListEntity(
+              //   id: songs[index].id,
+              //   title: songs[index].title,
+              //   description: songs[index].description,
+              //   createdAt: DateTime.now(),
+              //   publishedAt: songs[index].publishedAt,
+              //   thumbnailUrl: songs[index].thumbnailUrl,
+              // );
+              var playlist =
+                  songs
+                      .map(
+                        (s) => PlayListEntity(
+                          id: s.id,
+                          title: s.title,
+                          description: s.description,
+                          createdAt: DateTime.now(),
+                          publishedAt: s.publishedAt,
+                          thumbnailUrl: s.thumbnailUrl,
+                        ),
+                      )
+                      .toList();
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => Player(songEntity: param),
+                  builder:
+                      (context) =>
+                          Player(currentIndex: index, playlist: playlist),
                 ),
               );
             },

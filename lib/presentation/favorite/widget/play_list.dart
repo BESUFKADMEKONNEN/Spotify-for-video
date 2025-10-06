@@ -106,10 +106,25 @@ class PlayList extends StatelessWidget {
       itemBuilder:
           (context, index) => InkWell(
             onTap: () async {
+              var playlist =
+                  songs
+                      .map(
+                        (s) => PlayListEntity(
+                          id: s.id,
+                          title: s.title,
+                          description: s.description,
+                          createdAt: DateTime.now(),
+                          publishedAt: s.publishedAt,
+                          thumbnailUrl: s.thumbnailUrl,
+                        ),
+                      )
+                      .toList();
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => Player(songEntity: songs[index]),
+                  builder:
+                      (context) =>
+                          Player(currentIndex: index, playlist: playlist),
                 ),
               );
             },
