@@ -1,4 +1,4 @@
-class PlayListEntity {
+class FavouriteEntity {
   final String id;
   final String title;
   final String description;
@@ -6,7 +6,7 @@ class PlayListEntity {
   final DateTime publishedAt;
   final DateTime createdAt;
 
-  PlayListEntity({
+  FavouriteEntity({
     required this.id,
     required this.title,
     required this.description,
@@ -14,8 +14,8 @@ class PlayListEntity {
     required this.publishedAt,
     required this.createdAt,
   });
-  
-  PlayListEntity copyWith({
+
+  FavouriteEntity copyWith({
     String? id,
     String? title,
     String? description,
@@ -23,7 +23,7 @@ class PlayListEntity {
     DateTime? publishedAt,
     DateTime? createdAt,
   }) {
-    return PlayListEntity(
+    return FavouriteEntity(
       id: id ?? this.id,
       title: title ?? this.title,
       description: description ?? this.description,

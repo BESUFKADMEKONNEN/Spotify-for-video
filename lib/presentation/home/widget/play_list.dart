@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spotify/common/helpers/is_dark_mode.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
-import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
+import 'package:spotify/domain/entities/favourite/favourite_entity.dart';
 import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_cubit.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_state.dart';
-import 'package:spotify/presentation/home/bloc/play_list_cubit.dart';
+import 'package:spotify/presentation/home/bloc/favourite_cubit.dart';
 import 'package:spotify/presentation/player/page/player.dart';
 
 //
@@ -23,7 +23,7 @@ class PlayList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    updatePlayList() => {context.read<PlayListCubit>().getPlayListCollection()};
+    updateFavourite() => {context.read<FavouriteCubit>().getFavouriteCollection()};
 
     return BlocProvider(
       create:
@@ -85,7 +85,7 @@ class PlayList extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   ElevatedButton(
-                    onPressed: () => updatePlayList(),
+                    onPressed: () => updateFavourite(),
                     child: const Text('Retry'),
                   ),
                 ],
@@ -110,7 +110,7 @@ class PlayList extends StatelessWidget {
               var playlist =
                   songs
                       .map(
-                        (s) => PlayListEntity(
+                        (s) => FavouriteEntity(
                           id: s.id,
                           title: s.title,
                           description: s.description,

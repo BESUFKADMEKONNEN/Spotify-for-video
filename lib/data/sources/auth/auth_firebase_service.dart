@@ -6,6 +6,7 @@ import 'package:spotify/data/models/auth/signin_user_req.dart';
 abstract class AuthFirebaseService {
   Future<Either> signin(SigninUserReq signinUserReq);
   Future<Either> signup(CreateUserReq createUserReq);
+  Future<Either> getUser();
 }
 
 class AuthFirebaseServiceImpl extends AuthFirebaseService {
@@ -60,6 +61,15 @@ class AuthFirebaseServiceImpl extends AuthFirebaseService {
         message = "An unknown error occurred.";
       }
       return Left(message);
+    }
+  }
+
+  @override
+  Future<Either> getUser() async {
+    try {
+      return Right("Signup was Successfull");
+    } on FirebaseException catch (e) {
+      return Left(e);
     }
   }
 }

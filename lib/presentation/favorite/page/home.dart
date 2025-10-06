@@ -6,7 +6,7 @@ import 'package:spotify/common/widgets/appbar/basic_appbar.dart';
 import 'package:spotify/core/configs/assets/app_images.dart';
 import 'package:spotify/core/configs/assets/app_vectors.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
-import 'package:spotify/presentation/home/bloc/play_list_cubit.dart';
+import 'package:spotify/presentation/home/bloc/favourite_cubit.dart';
 import 'package:spotify/presentation/home/widget/new_videos.dart';
 import 'package:spotify/presentation/home/widget/play_list.dart';
 
@@ -39,7 +39,7 @@ class _HomePageState extends State<HomePage>
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => PlayListCubit()..getPlayListCollection(),
+      create: (_) => FavouriteCubit()..getFavouriteCollection(),
       child: Scaffold(
         appBar: BasicAppbar(
           hideBack: true,

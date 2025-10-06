@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spotify/common/helpers/is_dark_mode.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
-import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
-import 'package:spotify/presentation/home/bloc/play_list_cubit.dart';
-import 'package:spotify/presentation/home/bloc/play_list_state.dart';
+import 'package:spotify/domain/entities/favourite/favourite_entity.dart';
+import 'package:spotify/presentation/home/bloc/favourite_cubit.dart';
+import 'package:spotify/presentation/home/bloc/favourite_state.dart';
 import 'package:spotify/presentation/player/page/player.dart';
 
 //
@@ -13,17 +13,17 @@ class PlayList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    updatePlayList() => {context.read<PlayListCubit>().getPlayListCollection()};
+    updateFavourite() => {context.read<FavouriteCubit>().getFavouriteCollection()};
 
-    return BlocBuilder<PlayListCubit, PlayListState>(
+    return BlocBuilder<FavouriteCubit, FavouriteState>(
       builder: (context, state) {
-        if (state is PlayListLoading) {
+        if (state is FavouriteLoading) {
           return Container(
             alignment: Alignment.center,
             child: CircularProgressIndicator(),
           );
         }
-        if (state is PlayListLoaded) {
+        if (state is FavouriteLoaded) {
           if (state.songs.isEmpty) {
             return Column(
               children: [
@@ -31,13 +31,13 @@ class PlayList extends StatelessWidget {
                   height: 200,
                   alignment: Alignment.center,
                   child: const Text(
-                    'No playlists yet. Add from videos above!',
+                    'No Favourites yet. Add from videos above!',
                     style: TextStyle(fontSize: 16, color: Colors.grey),
                   ),
                 ),
                 const SizedBox(height: 10),
                 ElevatedButton(
-                  onPressed: () => updatePlayList(),
+                  onPressed: () => updateFavourite(),
                   child: const Text('Refresh'),
                 ),
               ],
@@ -51,7 +51,7 @@ class PlayList extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      "Playlist",
+                      "Favourite",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 18,
@@ -73,7 +73,7 @@ class PlayList extends StatelessWidget {
             ),
           );
         }
-        if (state is PlayListLoadFailure) {
+        if (state is FavouriteLoadFailure) {
           // Assuming your state has this
           return Padding(
             padding: const EdgeInsets.all(20),
@@ -85,7 +85,7 @@ class PlayList extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 ElevatedButton(
-                  onPressed: () => updatePlayList(),
+                  onPressed: () => updateFavourite(),
                   child: const Text('Retry'),
                 ),
               ],
@@ -97,7 +97,7 @@ class PlayList extends StatelessWidget {
     );
   }
 
-  Widget _song(List<PlayListEntity> songs) {
+  Widget _song(List<FavouriteEntity> songs) {
     return ListView.separated(
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
@@ -106,10 +106,10 @@ class PlayList extends StatelessWidget {
       itemBuilder:
           (context, index) => InkWell(
             onTap: () async {
-              var playlist =
+              var favourite =
                   songs
                       .map(
-                        (s) => PlayListEntity(
+                        (s) => FavouriteEntity(
                           id: s.id,
                           title: s.title,
                           description: s.description,
@@ -124,7 +124,7 @@ class PlayList extends StatelessWidget {
                 MaterialPageRoute(
                   builder:
                       (context) =>
-                          Player(currentIndex: index, playlist: playlist),
+                          Player(currentIndex: index, playlist: favourite),
                 ),
               );
             },

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spotify/common/helpers/is_dark_mode.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
-import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
+import 'package:spotify/domain/entities/favourite/favourite_entity.dart';
 import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_cubit.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_state.dart';
@@ -66,7 +66,7 @@ class NewVideos extends StatelessWidget {
               var playlist =
                   songs
                       .map(
-                        (s) => PlayListEntity(
+                        (s) => FavouriteEntity(
                           id: s.id,
                           title: s.title,
                           description: s.description,

@@ -1,7 +1,7 @@
-import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
+import 'package:spotify/domain/entities/favourite/favourite_entity.dart';
 
-class PlayListModel extends PlayListEntity {
-  PlayListModel({
+class FavouriteModel extends FavouriteEntity {
+  FavouriteModel({
     required super.id,
     required super.title,
     required super.description,
@@ -10,8 +10,8 @@ class PlayListModel extends PlayListEntity {
     required super.createdAt,
   });
 
-  factory PlayListModel.fromJson(Map<String, dynamic> json) {
-    return PlayListModel(
+  factory FavouriteModel.fromJson(Map<String, dynamic> json) {
+    return FavouriteModel(
       id: json['id'],
       title: json['title'],
       description: json['description'],
@@ -32,8 +32,8 @@ class PlayListModel extends PlayListEntity {
     };
   }
 
-  PlayListEntity toEntity() {
-    return PlayListEntity(
+  FavouriteEntity toEntity() {
+    return FavouriteEntity(
       id: id,
       title: title,
       description: description,
@@ -43,8 +43,8 @@ class PlayListModel extends PlayListEntity {
     );
   }
 
-  static PlayListModel fromEntity(PlayListEntity entity) {
-    return PlayListModel(
+  static FavouriteModel fromEntity(FavouriteEntity entity) {
+    return FavouriteModel(
       id: entity.id,
       title: entity.title,
       description: entity.description,

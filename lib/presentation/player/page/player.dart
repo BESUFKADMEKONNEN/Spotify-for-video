@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:spotify/common/widgets/appbar/basic_appbar.dart';
-import 'package:spotify/domain/entities/playlist/play_list_entity.dart';
+import 'package:spotify/domain/entities/favourite/favourite_entity.dart';
 import 'package:spotify/presentation/player/widget/song_cover.dart';
 
 class Player extends StatelessWidget {
-  final List<PlayListEntity> playlist;
+  final List<FavouriteEntity> playlist;
   final int currentIndex;
   const Player({super.key, required this.currentIndex, required this.playlist});
 
   @override
   Widget build(BuildContext context) {
-    print("my id: $currentIndex");
+    // print("my id: $currentIndex");
 
     return Scaffold(
       appBar: BasicAppbar(
