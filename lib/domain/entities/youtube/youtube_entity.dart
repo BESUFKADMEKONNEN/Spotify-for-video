@@ -6,8 +6,8 @@ class YouTubeActivityEntity {
   final String channelTitle;
   final DateTime publishedAt;
   final String type;
-
-  const YouTubeActivityEntity({
+  bool isFavourite;
+  YouTubeActivityEntity({
     required this.id,
     required this.title,
     required this.description,
@@ -15,5 +15,6 @@ class YouTubeActivityEntity {
     required this.channelTitle,
     required this.publishedAt,
     required this.type,
+    this.isFavourite = false,
   });
 }

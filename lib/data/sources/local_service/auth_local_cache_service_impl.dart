@@ -14,7 +14,6 @@ class AuthLocalCacheServiceImpl extends AuthLocalCacheService {
 
   @override
   Future<Either<String, bool>> cacheUser(UserAuthModel user) async {
-    print("meme1 cache user");
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_cachedUserKey, jsonEncode(user.toJson()));
@@ -26,7 +25,6 @@ class AuthLocalCacheServiceImpl extends AuthLocalCacheService {
 
   @override
   Future<Either<String, UserAuthModel>> getCachedUser() async {
-    print("meme1 gettcache");
     try {
       final prefs = await SharedPreferences.getInstance();
       final userJson = prefs.getString(_cachedUserKey);

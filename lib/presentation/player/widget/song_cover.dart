@@ -4,12 +4,13 @@ import 'package:spotify/common/helpers/is_dark_mode.dart';
 import 'package:spotify/common/widgets/snackbar/dynamic_snack_bar.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
 import 'package:spotify/domain/entities/favourite/favourite_entity.dart';
+import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
 import 'package:spotify/domain/usecases/favourite/add_play_list_usecase.dart';
 import 'package:spotify/service_locator.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class SongCover extends StatefulWidget {
-  final List<FavouriteEntity> playlist;
+  final List<YouTubeActivityEntity> playlist;
   final int current;
   const SongCover({super.key, required this.current, required this.playlist});
 
@@ -22,7 +23,7 @@ class _SongCoverState extends State<SongCover> {
   bool showPlayIcon = false;
   late YoutubePlayerController _controller;
   late int currentIndex;
-  late FavouriteEntity currentMusic;
+  late YouTubeActivityEntity currentMusic;
 
   Duration lastPosition = Duration.zero;
 
@@ -97,7 +98,13 @@ class _SongCoverState extends State<SongCover> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: [_youtubePlayer(), _musicDetail(context)]);
+    return Column(
+      children: [
+        _youtubePlayer(),
+        const SizedBox(height: 10),
+        _musicDetail(context),
+      ],
+    );
   }
 
   Widget _youtubePlayer() {
@@ -166,12 +173,12 @@ class _SongCoverState extends State<SongCover> {
                       fontSize: 20,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 5),
                   Text(
                     'Published: ${DateFormat('EEE, MMM dd yyyy').format(currentMusic.publishedAt)}',
                     style: TextStyle(
                       fontWeight: FontWeight.w400,
-                      fontSize: 12,
+                      fontSize: 14,
                       color:
                           context.isDarkMode
                               ? AppColors.darkGrey
@@ -215,10 +222,20 @@ class _SongCoverState extends State<SongCover> {
                 );
               },
               icon: Icon(
-                Icons.favorite_border,
-                size: 28,
-                color: context.isDarkMode ? AppColors.grey : AppColors.darkGrey,
+                size: 36,
+                currentMusic.isFavourite
+                    ? Icons.favorite
+                    : Icons.favorite_border,
+                color:
+                    currentMusic.isFavourite
+                        ? Colors.red
+                        : (context.isDarkMode ? Colors.grey[400] : Colors.grey),
               ),
+              // icon: Icon(
+              //   Icons.favorite_border,
+              //   size: 28,
+              //   color: context.isDarkMode ? AppColors.grey : AppColors.darkGrey,
+              // ),
             ),
           ],
         ),

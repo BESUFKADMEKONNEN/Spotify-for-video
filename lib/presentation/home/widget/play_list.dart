@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spotify/common/helpers/is_dark_mode.dart';
+import 'package:spotify/common/widgets/snackbar/dynamic_snack_bar.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
 import 'package:spotify/domain/entities/favourite/favourite_entity.dart';
 import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
+import 'package:spotify/domain/usecases/favourite/add_play_list_usecase.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_cubit.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_state.dart';
 import 'package:spotify/presentation/home/bloc/favourite_cubit.dart';
 import 'package:spotify/presentation/player/page/player.dart';
+import 'package:spotify/service_locator.dart';
 
 //
 class PlayList extends StatelessWidget {
@@ -23,7 +26,9 @@ class PlayList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    updateFavourite() => {context.read<FavouriteCubit>().getFavouriteCollection()};
+    updateFavourite() => {
+      context.read<FavouriteCubit>().getFavouriteCollection(),
+    };
 
     return BlocProvider(
       create:
@@ -107,25 +112,11 @@ class PlayList extends StatelessWidget {
       itemBuilder:
           (context, index) => InkWell(
             onTap: () async {
-              var playlist =
-                  songs
-                      .map(
-                        (s) => FavouriteEntity(
-                          id: s.id,
-                          title: s.title,
-                          description: s.description,
-                          createdAt: DateTime.now(),
-                          publishedAt: s.publishedAt,
-                          thumbnailUrl: s.thumbnailUrl,
-                        ),
-                      )
-                      .toList();
               Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder:
-                      (context) =>
-                          Player(currentIndex: index, playlist: playlist),
+                      (context) => Player(currentIndex: index, playlist: songs),
                 ),
               );
             },
@@ -174,10 +165,52 @@ class PlayList extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       const SizedBox(width: 15),
-                      Icon(
-                        Icons.favorite_border,
-                        color:
-                            context.isDarkMode ? Colors.grey[400] : Colors.red,
+                      IconButton(
+                        onPressed: () async {
+                          var result = await getIt
+                              .call<AddFavouriteUsecase>()
+                              .call(
+                                FavouriteEntity(
+                                  id: songs[index].id,
+                                  title: songs[index].title,
+                                  description: songs[index].description,
+                                  publishedAt: songs[index].publishedAt,
+                                  createdAt: DateTime.now(),
+                                  thumbnailUrl: songs[index].thumbnailUrl,
+                                ),
+                              );
+                          result.fold(
+                            (l) {
+                              ScaffoldMessenger.of(context).clearSnackBars();
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                DynamicSnackbar.buildSnackBar(
+                                  message: l,
+                                  type: SnackBarType.error,
+                                ),
+                              );
+                            },
+                            (r) {
+                              ScaffoldMessenger.of(context).clearSnackBars();
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                DynamicSnackbar.buildSnackBar(
+                                  message: "Play List added Sucessfully",
+                                  type: SnackBarType.success,
+                                ),
+                              );
+                            },
+                          );
+                        },
+                        icon: Icon(
+                          songs[index].isFavourite
+                              ? Icons.favorite
+                              : Icons.favorite_border,
+                          color:
+                              songs[index].isFavourite
+                                  ? Colors.red
+                                  : (context.isDarkMode
+                                      ? Colors.grey[400]
+                                      : Colors.grey),
+                        ),
                       ),
                     ],
                   ),

@@ -5,7 +5,6 @@ import 'package:spotify/core/configs/theme/app_colors.dart';
 import 'package:spotify/domain/entities/favourite/favourite_entity.dart';
 import 'package:spotify/presentation/home/bloc/favourite_cubit.dart';
 import 'package:spotify/presentation/home/bloc/favourite_state.dart';
-import 'package:spotify/presentation/player/page/player.dart';
 
 //
 class PlayList extends StatelessWidget {
@@ -13,7 +12,9 @@ class PlayList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    updateFavourite() => {context.read<FavouriteCubit>().getFavouriteCollection()};
+    updateFavourite() => {
+      context.read<FavouriteCubit>().getFavouriteCollection(),
+    };
 
     return BlocBuilder<FavouriteCubit, FavouriteState>(
       builder: (context, state) {
@@ -106,27 +107,26 @@ class PlayList extends StatelessWidget {
       itemBuilder:
           (context, index) => InkWell(
             onTap: () async {
-              var favourite =
-                  songs
-                      .map(
-                        (s) => FavouriteEntity(
-                          id: s.id,
-                          title: s.title,
-                          description: s.description,
-                          createdAt: DateTime.now(),
-                          publishedAt: s.publishedAt,
-                          thumbnailUrl: s.thumbnailUrl,
-                        ),
-                      )
-                      .toList();
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder:
-                      (context) =>
-                          Player(currentIndex: index, playlist: favourite),
-                ),
-              );
+              // var favourite =
+              //     songs
+              //         .map(
+              //           (s) => FavouriteEntity(
+              //             id: s.id,
+              //             title: s.title,
+              //             description: s.description,
+              //             createdAt: DateTime.now(),
+              //             publishedAt: s.publishedAt,
+              //             thumbnailUrl: s.thumbnailUrl,
+              //           ),
+              //         )
+              //         .toList();
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(
+              //     builder:
+              //         (context) => Player(currentIndex: index, playlist: songs),
+              //   ),
+              // );
             },
             child: Row(
               children: [

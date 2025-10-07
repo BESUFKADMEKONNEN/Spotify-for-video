@@ -6,7 +6,7 @@ import 'package:spotify/domain/usecases/favourite/add_play_list_usecase.dart';
 import 'package:spotify/domain/usecases/favourite/delete_play_list_usecase.dart';
 import 'package:spotify/domain/usecases/favourite/get_play_list_collection_usecase.dart';
 import 'package:spotify/domain/usecases/favourite/get_play_list_usecase.dart';
-import 'package:spotify/presentation/favorite/bloc/favourite_state.dart';
+import 'package:spotify/presentation/profile/bloc/favourite_state.dart';
 import 'package:spotify/service_locator.dart';
 
 class FavouriteCubit extends Cubit<FavouriteState> {

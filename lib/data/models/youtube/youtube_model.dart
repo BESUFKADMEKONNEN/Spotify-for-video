@@ -9,6 +9,7 @@ class YouTubeActivityModel extends YouTubeActivityEntity {
     required super.channelTitle,
     required super.publishedAt,
     required super.type,
+    super.isFavourite,
   });
 
   factory YouTubeActivityModel.fromJson(Map<String, dynamic> json) {
@@ -56,6 +57,7 @@ class YouTubeActivityModel extends YouTubeActivityEntity {
       channelTitle: channelTitle,
       publishedAt: publishedAt,
       type: type,
+      isFavourite: false,
     );
   }
 

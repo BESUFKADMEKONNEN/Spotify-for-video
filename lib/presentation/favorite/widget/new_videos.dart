@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spotify/common/helpers/is_dark_mode.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
-import 'package:spotify/domain/entities/favourite/favourite_entity.dart';
 import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_cubit.dart';
 import 'package:spotify/presentation/home/bloc/get_youtube_state.dart';
-import 'package:spotify/presentation/player/page/player.dart';
 
 class NewVideos extends StatelessWidget {
   final String channelId;
@@ -55,27 +53,27 @@ class NewVideos extends StatelessWidget {
       itemBuilder:
           (context, index) => InkWell(
             onTap: () async {
-              var playlist =
-                  songs
-                      .map(
-                        (s) => FavouriteEntity(
-                          id: s.id,
-                          title: s.title,
-                          description: s.description,
-                          createdAt: DateTime.now(),
-                          publishedAt: s.publishedAt,
-                          thumbnailUrl: s.thumbnailUrl,
-                        ),
-                      )
-                      .toList();
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder:
-                      (context) =>
-                          Player(currentIndex: index, playlist: playlist),
-                ),
-              );
+              // var playlist =
+              //     songs
+              //         .map(
+              //           (s) => FavouriteEntity(
+              //             id: s.id,
+              //             title: s.title,
+              //             description: s.description,
+              //             createdAt: DateTime.now(),
+              //             publishedAt: s.publishedAt,
+              //             thumbnailUrl: s.thumbnailUrl,
+              //           ),
+              //         )
+              //         .toList();
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(
+              //     builder:
+              //         (context) =>
+              //             Player(currentIndex: index, playlist: playlist),
+              //   ),
+              // );
             },
             child: SizedBox(
               width: 160,

@@ -65,20 +65,15 @@ class SigninPage extends StatelessWidget {
                         ),
                       );
 
-                      cacheResult.fold(
-                        (l) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            DynamicSnackbar.buildSnackBar(
-                              message: "Failed to cache user: $l",
-                              type: SnackBarType.error,
-                            ),
-                          );
-                          return;
-                        },
-                        (r) {
-                          print("User cached successfully");
-                        },
-                      );
+                      cacheResult.fold((l) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          DynamicSnackbar.buildSnackBar(
+                            message: "Failed to cache user: $l",
+                            type: SnackBarType.error,
+                          ),
+                        );
+                        return;
+                      }, (r) {});
 
                       if (!context.mounted) return;
                       Navigator.pushAndRemoveUntil(

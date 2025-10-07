@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:spotify/common/widgets/appbar/basic_appbar.dart';
-import 'package:spotify/domain/entities/favourite/favourite_entity.dart';
+import 'package:spotify/domain/entities/youtube/youtube_entity.dart';
 import 'package:spotify/presentation/player/widget/song_cover.dart';
 
 class Player extends StatelessWidget {
-  final List<FavouriteEntity> playlist;
+  final List<YouTubeActivityEntity> playlist;
   final int currentIndex;
   const Player({super.key, required this.currentIndex, required this.playlist});
 
